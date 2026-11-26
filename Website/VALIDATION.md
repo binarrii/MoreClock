@@ -5,6 +5,7 @@
 - `npm run check` covered all 13 editions, including localized titles, FAQ answer parity, reciprocal `hreflang`, the sitemap, language headers and every locale’s GEO fact sheet.
 - Routing tests covered browser language selection, both Chinese scripts, English fallback, saved preferences, System Default and restricted browser storage.
 - Local Chrome checks verified the Arabic picker at 320px, navigation to Persian, saved-language redirects and resetting to the browser language. English and French navigation were checked at 1024px.
+- The Ko-fi floating widget and its footer fallback were checked in headless Chrome on English, Simplified Chinese, Arabic and a 390px viewport, including with the mobile navigation sheet open. `npm run check` covers the localized `support_me` label and Ko-fi link in all 13 editions.
 - The results below describe the earlier English and Simplified Chinese release.
 
 ## Build and content

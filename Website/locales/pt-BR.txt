@@ -14,3 +14,4 @@ Posso reorganizar os relógios?|Mantenha a tecla Command pressionada ao arrastar
 O MoreClock funciona com o app Atalhos?|Sim. Você pode adicionar, remover, exibir ou ocultar relógios, mudar fusos e consultar a hora.
 Leia a documentação|Adicione mais um fuso horário|Produto|Projeto|Relate um problema
 Versão|DMG universal|Pausar animação|Reproduzir animação
+Apoie-me

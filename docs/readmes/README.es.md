@@ -4,6 +4,8 @@
 
 MoreClock muestra la hora de varias zonas horarias en la barra de menús de macOS. Cada reloj tiene su propio elemento en la barra.
 
+<a href="https://ko-fi.com/angelasimmons"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.ko-fi.com/cdn/kofi3.png?v=3"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" height="36" alt="Buy Me a Coffee at ko-fi.com"></picture></a>
+
 ![MoreClock con un reloj adicional en la barra de menús de macOS](../../Design/Screenshots/menu-bar.png)
 
 ## Instalación

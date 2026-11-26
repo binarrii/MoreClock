@@ -16,6 +16,7 @@ const fields = [
   'faq_shortcuts_question faq_shortcuts_answer',
   'documentation close_title product project issue',
   'version_label universal_label animation_pause animation_play',
+  'support_me',
 ];
 
 export function compactCatalog(id, copy) {

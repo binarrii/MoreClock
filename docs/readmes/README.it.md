@@ -4,6 +4,8 @@
 
 MoreClock mostra l’ora di più fusi orari nella barra dei menu di macOS. Ogni orologio ha una voce separata.
 
+<a href="https://ko-fi.com/angelasimmons"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.ko-fi.com/cdn/kofi3.png?v=3"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" height="36" alt="Buy Me a Coffee at ko-fi.com"></picture></a>
+
 ![MoreClock mostra un orologio aggiuntivo nella barra dei menu di macOS](../../Design/Screenshots/menu-bar.png)
 
 ## Installazione

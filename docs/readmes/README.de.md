@@ -4,6 +4,8 @@
 
 MoreClock zeigt in der macOS-Menüleiste die Uhrzeit mehrerer Zeitzonen an. Jede Uhr hat einen eigenen Menüleisteneintrag.
 
+<a href="https://ko-fi.com/angelasimmons"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.ko-fi.com/cdn/kofi3.png?v=3"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" height="36" alt="Buy Me a Coffee at ko-fi.com"></picture></a>
+
 ![MoreClock mit einer zusätzlichen Uhr in der macOS-Menüleiste](../../Design/Screenshots/menu-bar.png)
 
 ## Installation

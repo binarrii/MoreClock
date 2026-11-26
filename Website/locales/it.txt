@@ -14,3 +14,4 @@ Posso riordinare gli orologi?|Tieni premuto Comando mentre trascini un orologio.
 MoreClock supporta Comandi Rapidi?|Sì. Puoi aggiungere, rimuovere, mostrare o nascondere orologi, cambiare il fuso orario e leggere l’ora.
 Leggi la documentazione|Aggiungi un altro fuso orario|Prodotto|Progetto|Segnala un problema
 Versione|DMG universale|Metti in pausa l’animazione|Riproduci l’animazione
+Sostienimi

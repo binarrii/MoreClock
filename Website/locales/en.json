@@ -94,6 +94,7 @@
   "product": "Product",
   "project": "Project",
   "issue": "Report an issue",
+  "support_me": "Support me",
   "features": ["Separate menu bar clocks for multiple time zones", "Custom clock names and prefixes", "Automatic country or region flag prefixes", "Optional weekday, date, seconds and bold text", "System 12-hour or 24-hour time format", "Shortcuts actions", "Launch at login", "English and 12 translations with Arabic and Persian right-to-left layouts"],
   "geo_intro": "MoreClock is a native macOS menu bar app for displaying clocks in multiple time zones.",
   "geo_facts_heading": "Product facts",

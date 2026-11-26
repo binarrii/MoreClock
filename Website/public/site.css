@@ -212,3 +212,13 @@
   .language-fragment { padding:24px 16px; gap:8px; }
   .language-fragment span { font-size:16px; padding:8px; }
 }
+
+/* Ko-fi's wrapper is left-anchored; keep its over-constrained iframe LTR on RTL pages. */
+.floatingchat-container-wrap,
+.floatingchat-container-wrap-mobi { direction: ltr; }
+
+/* The Ko-fi overlay outranks the mobile sheet; hide it while the nav sheet is open. */
+body.nav-locked .floatingchat-container-wrap,
+body.nav-locked .floatingchat-container-wrap-mobi,
+body.nav-locked .floating-chat-kofi-popup-iframe,
+body.nav-locked .floating-chat-kofi-popup-iframe-mobi { display: none !important; }

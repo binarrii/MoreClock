@@ -4,6 +4,8 @@
 
 MoreClock 可在 macOS 選單列顯示多個時區的時間。每個時鐘都是選單列中的獨立項目。
 
+<a href="https://ko-fi.com/angelasimmons"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.ko-fi.com/cdn/kofi3.png?v=3"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" height="36" alt="Buy Me a Coffee at ko-fi.com"></picture></a>
+
 ![MoreClock 在 macOS 選單列顯示額外的時鐘](../../Design/Screenshots/menu-bar.png)
 
 ## 安裝

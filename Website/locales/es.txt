@@ -14,3 +14,4 @@ Instalación y uso|Leer las notas de la versión ↗|Ajustes generales de MoreCl
 ¿Es compatible MoreClock con Atajos?|Sí. Puedes añadir, eliminar, mostrar u ocultar relojes, cambiar sus zonas horarias y consultar la hora.
 Leer la documentación|Añade otra zona horaria|Producto|Proyecto|Informar de un problema
 Versión|DMG universal|Pausar la animación|Reproducir la animación
+Apóyame

@@ -2,7 +2,7 @@
 
 Product site: https://moreclock.skyviiew.com/
 
-Static HTML, CSS and JavaScript, deployed with Cloudflare Workers Static Assets. No server-side application, forms, analytics integration or application secrets are required.
+Static HTML, CSS and JavaScript, deployed with Cloudflare Workers Static Assets. No server-side application, forms, analytics integration or application secrets are required. The Ko-fi floating widget loads a third-party script from `storage.ko-fi.com`; the footer link works without it.
 
 ## Work locally
 
@@ -27,6 +27,10 @@ On `/`, the site matches the browser’s primary language to a supported edition
 The locale registry is in `locales/registry.mjs`, translations are in `locales/`, and the shared markup is in `templates/index.html`. Run `npm run build` to regenerate all static HTML, structured data, GEO fact sheets, the sitemap, and Cloudflare language headers. Development, checks and deployment run this build automatically. The homepage defaults to English when JavaScript is disabled, and the localized URLs serve fully translated HTML on their own.
 
 Interactive city names and dates use the page locale. IANA zone identifiers are shared across editions.
+
+## Ko-fi
+
+The floating Ko-fi widget is configured in `scripts/build.mjs` and loaded by `public/kofi.js` after the page goes idle. Its button label is the `support_me` string in each locale catalog. The footer link works without JavaScript or if the Ko-fi CDN is blocked.
 
 ## Check
 

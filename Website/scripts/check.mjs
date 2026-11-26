@@ -56,6 +56,9 @@ for (const entry of locales) {
   assert.equal(runtime.locale, locale);
   assert.equal(runtime.dateLocale, m.date_locale);
   assert.equal(runtime.cities['Asia/Hong_Kong'].name, m.city_hong_kong);
+  assert.equal(runtime.kofi.handle, 'angelasimmons');
+  assert.equal(runtime.kofi.label, m.support_me);
+  assert.ok(html.includes('href="https://ko-fi.com/angelasimmons"'), `${locale}: missing Ko-fi link`);
   const cityOptions = html.match(/<select id="city-select">([\s\S]*?)<\/select>/)[1];
   const zoneValues = [...html.matchAll(/(?:data-clock|data-time-zone)="([^"]+)"/g), ...cityOptions.matchAll(/value="([^"]+)"/g)].map(match => match[1]);
   assert.equal(zoneValues.length, 11);

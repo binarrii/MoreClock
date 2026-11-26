@@ -14,3 +14,4 @@ Puis-je réorganiser les horloges ?|Maintenez Commande pendant le glissement pou
 MoreClock prend-il en charge Raccourcis ?|Oui. Vous pouvez ajouter, retirer, afficher ou masquer une horloge, modifier son fuseau horaire et obtenir l’heure.
 Lire la documentation|Ajouter un autre fuseau horaire|Produit|Projet|Signaler un problème
 Version|DMG universel|Mettre l’animation en pause|Relancer l’animation
+Me soutenir

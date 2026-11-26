@@ -4,6 +4,8 @@
 
 MoreClock은 여러 시간대의 시계를 macOS 메뉴 막대에 추가합니다. 각 시계는 메뉴 막대에서 별도의 항목으로 표시됩니다.
 
+<a href="https://ko-fi.com/angelasimmons"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.ko-fi.com/cdn/kofi3.png?v=3"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" height="36" alt="Buy Me a Coffee at ko-fi.com"></picture></a>
+
 ![macOS 메뉴 막대에 시계를 추가한 MoreClock](../../Design/Screenshots/menu-bar.png)
 
 ## 설치

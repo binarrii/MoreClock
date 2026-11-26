@@ -4,6 +4,8 @@
 
 为 macOS 菜单栏添加更多时钟，每个时区对应一个菜单栏项目。
 
+<a href="https://ko-fi.com/angelasimmons"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.ko-fi.com/cdn/kofi3.png?v=3"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" height="36" alt="Buy Me a Coffee at ko-fi.com"></picture></a>
+
 ## 应用截图
 
 ![MoreClock 在 macOS 菜单栏中显示第二个时区](../../Design/Screenshots/menu-bar.png)

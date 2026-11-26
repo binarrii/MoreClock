@@ -9,6 +9,8 @@ const publicDir = path.join(project, 'public');
 const template = fs.readFileSync(path.join(project, 'templates/index.html'), 'utf8');
 const origin = 'https://moreclock.skyviiew.com';
 const repo = 'https://github.com/binarrii/MoreClock';
+const kofiHandle = 'angelasimmons';
+const kofiUrl = `https://ko-fi.com/${kofiHandle}`;
 const version = '1.0.1';
 const build = 8;
 const dmgBytes = 2974465;
@@ -156,10 +158,10 @@ for (const m of catalogs) {
   const raw = {
     seo_head: seoHead(m),
     language_picker: languagePicker(m),
-    runtime_messages: json({ locale: m.id, dateLocale: m.date_locale, timeLocale: m.time_locale, cities, animationLabels: { pause: m.animation_pause, play: m.animation_play } }),
+    runtime_messages: json({ locale: m.id, dateLocale: m.date_locale, timeLocale: m.time_locale, cities, animationLabels: { pause: m.animation_pause, play: m.animation_play }, kofi: { handle: kofiHandle, label: m.support_me, background: '#5ab9fc', textColor: '#0a0d14' } }),
   };
   const values = { ...m, html_lang: m.lang, locale: m.id, locale_routes: JSON.stringify(routes), documentation_url: sourceLinks.documentation,
-    apple_guidance_url: sourceLinks.apple, download_url: download, release_url: release, sentence_end: m.sentence_end ?? (m.id === 'zh-CN' ? '。' : '.') };
+    apple_guidance_url: sourceLinks.apple, download_url: download, release_url: release, kofi_url: kofiUrl, sentence_end: m.sentence_end ?? (m.id === 'zh-CN' ? '。' : '.') };
   const html = template.replace(/\{\{([a-z0-9_]+)\}\}/g, (_, key) => {
     if (Object.hasOwn(raw, key)) return raw[key];
     if (!Object.hasOwn(values, key) || typeof values[key] !== 'string' || !values[key].trim()) throw new Error(`Missing template key: ${m.id}.${key}`);

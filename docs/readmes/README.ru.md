@@ -4,6 +4,8 @@
 
 MoreClock показывает время в нескольких часовых поясах прямо в строке меню macOS. Каждые часы отображаются отдельно.
 
+<a href="https://ko-fi.com/angelasimmons"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.ko-fi.com/cdn/kofi3.png?v=3"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" height="36" alt="Buy Me a Coffee at ko-fi.com"></picture></a>
+
 ![Дополнительные часы MoreClock в строке меню macOS](../../Design/Screenshots/menu-bar.png)
 
 ## Установка

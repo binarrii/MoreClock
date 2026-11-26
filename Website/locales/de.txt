@@ -14,3 +14,4 @@ Kann ich die Uhren neu anordnen?|Halte beim Ziehen die Befehlstaste gedrückt. Z
 Unterstützt MoreClock Kurzbefehle?|Ja. Du kannst Uhren hinzufügen, entfernen, ein- oder ausblenden, Zeitzonen ändern und Zeiten abrufen.
 Dokumentation lesen|Eine weitere Zeitzone hinzufügen|Produkt|Projekt|Problem melden
 Version|Universelles DMG|Animation anhalten|Animation abspielen
+Unterstützen

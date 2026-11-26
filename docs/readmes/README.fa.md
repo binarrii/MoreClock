@@ -4,6 +4,8 @@
 
 MoreClock زمان چند منطقهٔ زمانی را در نوار منوی macOS نمایش می‌دهد. هر ساعت مورد جداگانه‌ای در نوار منو دارد.
 
+<a href="https://ko-fi.com/angelasimmons"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.ko-fi.com/cdn/kofi3.png?v=3"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" height="36" alt="Buy Me a Coffee at ko-fi.com"></picture></a>
+
 ![ساعت اضافهٔ MoreClock در نوار منوی macOS](../../Design/Screenshots/menu-bar.png)
 
 ## نصب

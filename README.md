@@ -4,6 +4,8 @@
 
 Extra clocks for the macOS menu bar, one menu bar item per time zone.
 
+<a href="https://ko-fi.com/angelasimmons"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.ko-fi.com/cdn/kofi3.png?v=3"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" height="36" alt="Buy Me a Coffee at ko-fi.com"></picture></a>
+
 ## Screenshots
 
 ![MoreClock showing a second time zone in the macOS menu bar](Design/Screenshots/menu-bar.png)
