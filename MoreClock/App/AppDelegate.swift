@@ -1,22 +1,17 @@
-import AppIntents
 import AppKit
 import MoreClockKit
-import Observation
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    private static let shortcutSignatureKey = "lastRegisteredShortcutParameters"
-
     private var statusItems: StatusItemController?
     private var settingsController: SettingsProcessController?
-    private var shortcutParametersTask: Task<Void, Never>?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.mainMenu = MainMenu.make()
+        UserDefaults.standard.removeObject(forKey: "lastRegisteredShortcutParameters")
         let store = ClockStore.shared
         settingsController = SettingsProcessController(store: store)
         statusItems = StatusItemController(store: store) { [weak self] in self?.showSettings() }
-        keepShortcutParametersCurrent(store)
 
         // Show Settings when nothing else would show that the app is running: on the first
         // launch, or when every clock is hidden. An app without a Dock icon or a menu bar
@@ -47,25 +42,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc func showSettingsAction(_ sender: Any?) {
         showSettings()
-    }
-
-    /// Siri phrases that take a clock ("What time is it on <clock>…") need the system to re-read
-    /// `suggestedEntities()` whenever clocks are added, removed or renamed. Persist the last
-    /// synced signature so unchanged launches avoid spinning up LinkServices/CoreNLP on startup.
-    private func keepShortcutParametersCurrent(_ store: ClockStore) {
-        let version = (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String) ?? ""
-        let build = (Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String) ?? ""
-        let language = Bundle.main.preferredLocalizations.first ?? "en"
-        let header = "v=\(version)(\(build))|lang=\(language)"
-        shortcutParametersTask = Task { [store] in
-            var last = UserDefaults.standard.stringArray(forKey: Self.shortcutSignatureKey)
-            for await names in Observations({ [header] + store.clocks.map { "\($0.id)|\($0.displayName)" } }) {
-                guard names != last else { continue }
-                last = names
-                UserDefaults.standard.set(names, forKey: Self.shortcutSignatureKey)
-                MoreClockShortcuts.updateAppShortcutParameters()
-            }
-        }
     }
 
     private static var launchedAsLoginItem: Bool {

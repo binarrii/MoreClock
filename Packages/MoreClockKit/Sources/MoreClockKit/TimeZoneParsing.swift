@@ -5,7 +5,7 @@ public struct TimeZoneParseError: Error, Equatable, Sendable {
 }
 
 extension TimeZoneSelection {
-    /// Parses free text as typed or spoken in Shortcuts, or typed in the picker's search field.
+    /// Parses free text as typed in the time zone picker's search field.
     ///
     /// Accepts:
     /// - "" or "System" (any case) → `.system`

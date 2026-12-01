@@ -10,7 +10,6 @@
 		064C8301970742C2D0D80A93 /* LocationSearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69A82E063AFCD4F7C0281537 /* LocationSearchService.swift */; };
 		0DDF3859A9723101AB42951B /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C7B221D94085BBFA0E8D277 /* SettingsScreen.swift */; };
 		13D69C93C228ED6BF258E524 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EA74D1DB2AC03D0ABA2212 /* main.swift */; };
-		14140BC04982B341EE076069 /* ClockIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90A9EFDB55033DC98A4123AC /* ClockIntents.swift */; };
 		187FB3D5FBD07DFCDC43F831 /* SettingsAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22B48071947E2A830E74103D /* SettingsAppDelegate.swift */; };
 		23529973865C81AEC7D02AD4 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = EE6425DD3979265A4C973E8E /* Localizable.xcstrings */; };
 		29F511FB0A1539244695AA60 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6DCD0D7382F91B48DF52438 /* AppDelegate.swift */; };
@@ -26,7 +25,6 @@
 		8351E35EC46856FFC2845D68 /* ClockTicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57285B8752A33299436947A0 /* ClockTicker.swift */; };
 		8AD5516C5E0936BBFC6E98DB /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9313D23750108526817CE5E6 /* SettingsWindowController.swift */; };
 		9DF377B8E75DEBF5933F4FBE /* SettingsLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B45EB9009F4D6DF6FCC61AA /* SettingsLayout.swift */; };
-		A66E476347A3750B17D347DA /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 33D07D392F41AC47AFF23077 /* AppShortcuts.xcstrings */; };
 		B031FD3E49D4E95B608A0664 /* MainMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B702DFEFFEFDAFCFCB92EA0 /* MainMenu.swift */; };
 		BCC5D1E3014AFEDAA032E43E /* StatusItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6CDA5FB585336A09FAE9C1 /* StatusItemController.swift */; };
 		BE1C2B318CA3159BB174AF39 /* LayoutDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56F5DB113DA678B557039412 /* LayoutDirection.swift */; };
@@ -71,14 +69,12 @@
 		22B48071947E2A830E74103D /* SettingsAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsAppDelegate.swift; sourceTree = "<group>"; };
 		2F2A853B5A4D4C10AA99F7EC /* LanguageSetting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSetting.swift; sourceTree = "<group>"; };
 		30EA74D1DB2AC03D0ABA2212 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
-		33D07D392F41AC47AFF23077 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		405208D396D672FDFE6D05E7 /* AppRelaunch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRelaunch.swift; sourceTree = "<group>"; };
 		56F5DB113DA678B557039412 /* LayoutDirection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayoutDirection.swift; sourceTree = "<group>"; };
 		57285B8752A33299436947A0 /* ClockTicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockTicker.swift; sourceTree = "<group>"; };
 		69A82E063AFCD4F7C0281537 /* LocationSearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationSearchService.swift; sourceTree = "<group>"; };
 		72DE5637C4985A24D63CF1CB /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		7FB5F1ADF0FFA9AEFA9183F5 /* SettingsMainMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsMainMenu.swift; sourceTree = "<group>"; };
-		90A9EFDB55033DC98A4123AC /* ClockIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockIntents.swift; sourceTree = "<group>"; };
 		90B7FCE3D54EF0DB2F7B9E3A /* AboutSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutSettingsView.swift; sourceTree = "<group>"; };
 		9313D23750108526817CE5E6 /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
 		9B702DFEFFEFDAFCFCB92EA0 /* MainMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMenu.swift; sourceTree = "<group>"; };
@@ -175,7 +171,6 @@
 			isa = PBXGroup;
 			children = (
 				A99F820156CC2004FD6BC6AC /* App */,
-				D2BA9519A76364511A3A139B /* Intents */,
 				76CFA0903AE4CFD749DC8301 /* MenuBar */,
 				C01692C2745343B257145929 /* Resources */,
 			);
@@ -218,18 +213,9 @@
 			isa = PBXGroup;
 			children = (
 				B754A93BA6AAFA7ABE34AE6B /* AppIcon.icon */,
-				33D07D392F41AC47AFF23077 /* AppShortcuts.xcstrings */,
 				EE6425DD3979265A4C973E8E /* Localizable.xcstrings */,
 			);
 			path = Resources;
-			sourceTree = "<group>";
-		};
-		D2BA9519A76364511A3A139B /* Intents */ = {
-			isa = PBXGroup;
-			children = (
-				90A9EFDB55033DC98A4123AC /* ClockIntents.swift */,
-			);
-			path = Intents;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -335,7 +321,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				4943D984AEAEF6550677C587 /* AppIcon.icon in Resources */,
-				A66E476347A3750B17D347DA /* AppShortcuts.xcstrings in Resources */,
 				65AAC9377C7B38491B2CAF19 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -375,7 +360,6 @@
 			files = (
 				29F511FB0A1539244695AA60 /* AppDelegate.swift in Sources */,
 				2D61BDC9F44F6CA116DF2B31 /* AppRelaunch.swift in Sources */,
-				14140BC04982B341EE076069 /* ClockIntents.swift in Sources */,
 				8351E35EC46856FFC2845D68 /* ClockTicker.swift in Sources */,
 				BE1C2B318CA3159BB174AF39 /* LayoutDirection.swift in Sources */,
 				B031FD3E49D4E95B608A0664 /* MainMenu.swift in Sources */,

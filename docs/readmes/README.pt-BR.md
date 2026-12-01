@@ -26,7 +26,6 @@ O app distribuído tem assinatura ad hoc e não foi notarizado pela Apple. O mac
 - Mantenha ⌘ pressionado ao arrastar para mudar a ordem. Arraste um relógio para fora da barra de menus para ocultá-lo.
 - O MoreClock não aparece no Dock. Abra os Ajustes pelo menu de um relógio ou reabra o app pelo Finder ou Spotlight.
 - Na aba Geral, escolha o idioma do app e se ele deve abrir ao iniciar a sessão. A opção padrão segue o macOS. Na aba Sobre, veja a versão e os dados da compilação.
-- Use o app Atalhos para adicionar, remover, mostrar, ocultar e configurar relógios ou consultar a hora.
 
 ## Desenvolvimento
 

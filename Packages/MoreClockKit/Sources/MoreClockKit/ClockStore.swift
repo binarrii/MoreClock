@@ -1,9 +1,9 @@
 import Foundation
 import Observation
 
-/// The single source of truth for the clock list. The menu bar, the Settings window and the
-/// App Intents all read and write through `ClockStore.shared`. Intents run in the app's
-/// process, so every change reaches the UI through Observation without polling UserDefaults.
+/// The single source of truth for the clock list in the menu bar host process. The menu bar
+/// and the Settings IPC controller read and write through `ClockStore.shared`, so every
+/// change reaches observers without polling UserDefaults.
 @MainActor
 @Observable
 public final class ClockStore {

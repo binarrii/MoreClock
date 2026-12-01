@@ -19,7 +19,7 @@ Extra clocks for the macOS menu bar, one menu bar item per time zone.
 
 - Any number of clocks. Each has a name, its own time zone, prefix (such as a flag emoji or "SF"), optional seconds, optional bold text, and an optional date: weekday, date, or both ("Tue", "Nov 17", "Tue, Nov 17").
 - The date is formatted for the user's locale and calendar, and uses each clock's own time zone. A Honolulu clock can show a different day from a Tokyo clock.
-- **Names:** a clock's name defaults to the place picked in the search ("Kyoto"), otherwise the time zone's city ("Tokyo") or offset ("UTC+5"). You can type your own ("Mom", "Berlin office"). Names appear in Settings, the clock's menu and Shortcuts; the menu bar shows the prefix, date and time.
+- **Names:** a clock's name defaults to the place picked in the search ("Kyoto"), otherwise the time zone's city ("Tokyo") or offset ("UTC+5"). You can type your own ("Mom", "Berlin office"). Names appear in Settings and the clock's menu; the menu bar shows the prefix, date and time.
 - **Default prefix:** selecting a city or time zone fills an empty Prefix with the matching country or region flag. Your existing text or emoji is preserved. UTC and fixed offsets have no default flag.
 - Follows the system 12/24-hour setting.
 - Updates just after each minute boundary. A clock with seconds on ticks every second.
@@ -31,7 +31,6 @@ Extra clocks for the macOS menu bar, one menu bar item per time zone.
 - Each clock's menu shows the full date, the UTC offset, the difference from local time, Copy Time and Hide This Clock.
 - ⌘-drag to reorder clocks. Drag a clock out of the menu bar to hide it.
 - **Settings:** three toolbar tabs: General (launch at login, language and system settings links), Clocks, and About (version, build, commit, build time, and links to the website and GitHub). The selected tab is remembered. Each clock has a collapsible section (the first is expanded). Removing a clock asks for confirmation.
-- Shortcuts actions: Add, Remove, Show/Hide, Set Name, Set/Get Time Zone, Set Prefix, Set Date Display, Get Time.
 - Localized into English, Simplified and Traditional Chinese, Japanese, Korean, German, French, Spanish, Italian, Brazilian Portuguese, Russian, Arabic and Persian, including right-to-left layout for Arabic and Persian.
 - Launch at login through `SMAppService`.
 
@@ -84,12 +83,9 @@ The Xcode scheme also runs these tests (⌘U, or `xcodebuild … test -destinati
 ## Localization
 
 - **Language control:** Settings › General › Language uses the native per-app `AppleLanguages` preference, shared with macOS System Settings. System Default removes the app override and follows the system language. Choose Relaunch Now to apply a change; Settings opens again in the new language. Changes made externally are reflected when MoreClock becomes active.
-- **Catalogs:** strings live in two String Catalogs:
-  - `MoreClock/Resources/Localizable.xcstrings` for the UI, menus and Shortcuts actions.
-  - `MoreClock/Resources/AppShortcuts.xcstrings` for the Siri and Spotlight phrases. Every phrase must contain `${applicationName}`.
+- **Catalog:** UI and menu strings live in `MoreClock/Resources/Localizable.xcstrings`.
 - **Adding a string:** use a string literal in SwiftUI, or `String(localized:)` / `LocalizedStringResource` elsewhere. Then add the key to the catalog, either in Xcode or by building, which extracts new keys.
 - **Formatting:** dates, times and durations come from Foundation format styles, so they follow the user's locale, numbering system and calendar. Persian shows Solar Hijri dates with Persian digits. Arabic in Saudi Arabia shows Umm al-Qura dates.
-- **Literal inputs:** in the Shortcuts descriptions, `System`, IANA identifiers and `UTC+5:30` stay in English on purpose. They are the literal values the actions accept.
 - **Testing a language** without changing the system language:
 
   ```bash
@@ -119,8 +115,7 @@ Packages/MoreClockKit/      Pure logic + tests
 MoreClock/
   App/                      AppKit entry point, app delegate, SettingsProcessController, hidden main menu
   MenuBar/                  ClockTicker (aligned timers) and StatusItemController (one item per clock)
-  Intents/                  App Intents, ClockEntity and App Shortcuts
-  Resources/                String Catalogs (Localizable, AppShortcuts), AppIcon.icon
+  Resources/                String Catalog (Localizable.xcstrings), AppIcon.icon
 MoreClockSettings/          On-demand Settings helper app, exits when closed
   App/                      Helper entry point, IPC session, window lifecycle, menu
   Settings/                 Settings window (SwiftUI Form), language and About tabs
@@ -130,7 +125,7 @@ Design/AppIcon/             Icon layer generator (layers.swift), render + previe
 
 ## Before shipping
 
-- **Application identity:** the bundle identifier is `com.skyviiew.MoreClock`, configured in `project.yml`. Preferences, sandbox storage, App Intents, and per-app language settings use this identity.
+- **Application identity:** the bundle identifier is `com.skyviiew.MoreClock`, configured in `project.yml`. Preferences, sandbox storage, and per-app language settings use this identity.
 - **Signing:** local and GitHub builds use ad-hoc signing (`CODE_SIGN_IDENTITY: "-"`). Developer ID signing and Apple notarization require the appropriate signing certificate and credentials.
 - **Place search:** the app is sandboxed without `com.apple.security.network.client`. Check that place search works in a signed build. If it doesn't, add that entitlement in `project.yml`.
 - **Translations:** a native speaker should review them before release. They were machine-drafted and machine-reviewed.

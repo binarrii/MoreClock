@@ -26,7 +26,6 @@ L’app publiée porte une signature ad hoc. Elle n’a pas été notarisée par
 - Maintenez la touche ⌘ enfoncée pendant le glissement pour changer l’ordre. Faites glisser une horloge hors de la barre des menus pour la masquer.
 - MoreClock n’a pas d’icône dans le Dock. Ouvrez les réglages depuis le menu d’une horloge ou rouvrez l’app depuis le Finder ou Spotlight.
 - Dans l’onglet Général, choisissez la langue de l’app et si elle s’ouvre à la connexion. La langue du système suit macOS. L’onglet À propos indique la version et la build.
-- Utilisez Raccourcis pour ajouter, retirer, afficher, masquer ou configurer des horloges et consulter leur heure.
 
 ## Développement
 

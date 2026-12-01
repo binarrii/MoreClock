@@ -78,7 +78,7 @@ public struct ClockConfig: Codable, Hashable, Identifiable, Sendable {
         placeName ?? timeZone.cityName
     }
 
-    /// The custom name if set, otherwise `defaultName`. Used in Settings, the clock's menu and Shortcuts.
+    /// The custom name if set, otherwise `defaultName`. Used in Settings and the clock's menu.
     public var displayName: String {
         let custom = name.trimmingCharacters(in: .whitespacesAndNewlines)
         return custom.isEmpty ? defaultName : custom

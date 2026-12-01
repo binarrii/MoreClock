@@ -26,7 +26,6 @@ L’app distribuita ha una firma ad hoc. Apple non l’ha autenticata e macOS po
 - Tieni premuto ⌘ mentre trascini un orologio per riordinarlo. Per nasconderlo, trascinalo fuori dalla barra dei menu.
 - MoreClock non ha un’icona nel Dock. Accedi alle impostazioni dal menu di un orologio o riapri l’app dal Finder o da Spotlight.
 - In Generali puoi scegliere la lingua dell’app e avviarla all’accesso. La lingua predefinita segue macOS. In Informazioni trovi la versione e i dettagli della build.
-- Con Comandi Rapidi puoi aggiungere, rimuovere, mostrare, nascondere e configurare gli orologi e leggerne l’ora.
 
 ## Sviluppo
 

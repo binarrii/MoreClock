@@ -26,7 +26,6 @@ Die veröffentlichte App ist ad hoc signiert. Apple hat sie nicht notarisiert, d
 - Halte zum Umsortieren beim Ziehen die Befehlstaste ⌘ gedrückt. Ziehe eine Uhr aus der Menüleiste, um sie auszublenden.
 - MoreClock hat kein Dock-Symbol. Öffne die Einstellungen über eine Uhr oder starte MoreClock erneut über den Finder oder Spotlight.
 - Unter „Allgemein“ kannst du den Start bei der Anmeldung aktivieren und die App-Sprache ändern. „Systemstandard“ folgt macOS. Unter „Über“ findest du die Version und Build-Informationen.
-- Mit Kurzbefehlen kannst du Uhren hinzufügen, entfernen, ein- oder ausblenden, einstellen und ihre Zeit abfragen.
 
 ## Entwicklung
 
