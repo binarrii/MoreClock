@@ -45,7 +45,7 @@ for (const entry of locales) {
   assert.deepEqual(website.inLanguage, locales.map(item => item.lang));
   assert.deepEqual(app.inLanguage, website.inLanguage);
   const releaseBase = 'https://github.com/binarrii/MoreClock/releases';
-  assert.equal(app.fileSize, '3649968 bytes');
+  assert.equal(app.fileSize, '3649929 bytes');
   assert.equal(app.downloadUrl, `${releaseBase}/download/v1.1.0/MoreClock-1.1.0-universal.dmg`);
   assert.equal((html.split(`href="${app.downloadUrl}"`).length - 1), 3);
   assert.equal(app.releaseNotes, `${releaseBase}/tag/v1.1.0`);
@@ -106,7 +106,7 @@ for (const entry of locales) {
   assert.ok(html.includes(`href="${documentation}"`), `${locale}: missing HTML documentation link`);
   assert.ok(geo.includes(`](${documentation})`), `${locale}: missing GEO documentation link`);
   if (locale === 'zh-CN') {
-    assert.match(m.meta_description, /菜单栏/); assert.ok(geo.includes('3,649,968'));
+    assert.match(m.meta_description, /菜单栏/); assert.ok(geo.includes('3,649,929'));
     assert.ok(html.includes('https://support.apple.com/zh-cn/102445'));
     assert.ok(!html.includes('World clocks for your Mac'));
   }

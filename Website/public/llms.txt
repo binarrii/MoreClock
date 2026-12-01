@@ -23,7 +23,7 @@
 - Current release: v1.1.0, build 10.
 - Minimum operating system: macOS 26.
 - Architecture: one universal app for Apple silicon and Intel Macs.
-- Download: a 3,649,968-byte DMG hosted on GitHub Releases.
+- Download: a 3,649,929-byte DMG hosted on GitHub Releases.
 - Each configured clock appears as a separate menu bar item.
 - A clock can have a custom name, a prefix such as a country flag, optional seconds, optional bold text, and a date with the weekday, calendar date, or both.
 - Clock names appear in Settings, the clock menu and Shortcuts. The menu bar displays the prefix, optional date and time.
