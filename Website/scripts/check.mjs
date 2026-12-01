@@ -36,7 +36,7 @@ for (const entry of locales) {
   assert.equal((html.match(/property="og:locale:alternate"/g) ?? []).length, locales.length - 1);
   for (const [lang, url] of Object.entries(expectedAlternates)) assert.ok(html.includes(`<link rel="alternate" hreflang="${lang}" href="${url}">`), `${locale}: missing alternate ${lang}`);
   assert.equal((html.match(/hreflang="x-default"/g) ?? []).length, 1);
-  assert.equal(app.name, 'MoreClock'); assert.equal(app.softwareVersion, '1.0.2');
+  assert.equal(app.name, 'MoreClock'); assert.equal(app.softwareVersion, '1.1.0');
   assert.equal(app.inLanguage.length, 13);
   assert.equal(app.description, original ? m.app_description : m.clocks_lead);
   assert.deepEqual(app.featureList, original ? m.features : [m.clocks_lead, m.date_lead, m.language_lead, m.faq_shortcuts_answer]);
@@ -45,10 +45,10 @@ for (const entry of locales) {
   assert.deepEqual(website.inLanguage, locales.map(item => item.lang));
   assert.deepEqual(app.inLanguage, website.inLanguage);
   const releaseBase = 'https://github.com/binarrii/MoreClock/releases';
-  assert.equal(app.fileSize, '3172744 bytes');
-  assert.equal(app.downloadUrl, `${releaseBase}/download/v1.0.2/MoreClock-1.0.2-universal.dmg`);
+  assert.equal(app.fileSize, '3649968 bytes');
+  assert.equal(app.downloadUrl, `${releaseBase}/download/v1.1.0/MoreClock-1.1.0-universal.dmg`);
   assert.equal((html.split(`href="${app.downloadUrl}"`).length - 1), 3);
-  assert.equal(app.releaseNotes, `${releaseBase}/tag/v1.0.2`);
+  assert.equal(app.releaseNotes, `${releaseBase}/tag/v1.1.0`);
   assert.ok(html.includes(`href="${app.releaseNotes}"`));
   assert.ok(!html.includes('{{'), `${locale}: unresolved template token`);
   assert.ok(html.includes(m.hero_title)); assert.ok(html.includes(m.hero_lead));
@@ -106,7 +106,7 @@ for (const entry of locales) {
   assert.ok(html.includes(`href="${documentation}"`), `${locale}: missing HTML documentation link`);
   assert.ok(geo.includes(`](${documentation})`), `${locale}: missing GEO documentation link`);
   if (locale === 'zh-CN') {
-    assert.match(m.meta_description, /菜单栏/); assert.ok(geo.includes('3,172,744'));
+    assert.match(m.meta_description, /菜单栏/); assert.ok(geo.includes('3,649,968'));
     assert.ok(html.includes('https://support.apple.com/zh-cn/102445'));
     assert.ok(!html.includes('World clocks for your Mac'));
   }

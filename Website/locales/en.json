@@ -22,7 +22,7 @@
   "menu_aria": "Open menu",
   "animation_pause": "Pause animation",
   "animation_play": "Play animation",
-  "hero_version": "Version 1.0.2 · Built for macOS 26+",
+  "hero_version": "Version 1.1.0 · Built for macOS 26+",
   "hero_title": "World clocks for your Mac",
   "hero_lead": "Keep the time in the places that matter, right in your menu bar. Give each clock its own city, flag and date.",
   "see_clocks": "See the clocks",
@@ -60,7 +60,7 @@
   "time_format": "Time format",
   "follows_macos": "Follows macOS",
   "language_note": "Change the app language in MoreClock or in macOS System Settings.",
-  "about_version": "Version 1.0.2 (9)",
+  "about_version": "Version 1.1.0 (10)",
   "source": "See the source",
   "display_title": "Your clock display options",
   "display_lead": "Show the date in Tokyo while keeping London to hours and minutes. Each clock has its own display settings.",
@@ -90,7 +90,7 @@
   "faq_shortcuts_answer": "Yes. Add, remove, show and hide clocks, change time zones and read the time.",
   "documentation": "Read the documentation",
   "close_title": "Add your next time zone",
-  "close_version": "Version 1.0.2 · Universal DMG · 3.2 MB",
+  "close_version": "Version 1.1.0 · Universal DMG · 3.6 MB",
   "product": "Product",
   "project": "Project",
   "issue": "Report an issue",
@@ -102,10 +102,10 @@
   "geo_languages_heading": "Website languages",
   "geo_website_languages": "The website has English and Simplified Chinese editions. These website languages are separate from the app's English and 12 translations.",
   "geo_facts": [
-    "Current release: v1.0.2, build 9.",
+    "Current release: v1.1.0, build 10.",
     "Minimum operating system: macOS 26.",
     "Architecture: one universal app for Apple silicon and Intel Macs.",
-    "Download: a 3,172,744-byte DMG hosted on GitHub Releases.",
+    "Download: a 3,649,968-byte DMG hosted on GitHub Releases.",
     "Each configured clock appears as a separate menu bar item.",
     "A clock can have a custom name, a prefix such as a country flag, optional seconds, optional bold text, and a date with the weekday, calendar date, or both.",
     "Clock names appear in Settings, the clock menu and Shortcuts. The menu bar displays the prefix, optional date and time.",
@@ -115,8 +115,8 @@
     "Interface languages: English, Simplified Chinese, Traditional Chinese, Japanese, Korean, German, French, Spanish, Italian, Brazilian Portuguese, Russian, Arabic and Persian. Arabic and Persian support right-to-left layout.",
     "Shortcuts actions can add, remove, show and hide clocks, edit clock configuration, and read times.",
     "Command-drag a clock to reorder it. Drag it out of the menu bar to hide it. Open MoreClock again from Finder or Spotlight to return to Settings.",
-    "The v1.0.2 download is ad-hoc signed and not notarized by Apple. macOS may block first launch. Consult Apple's app-opening guidance before choosing to open it.",
+    "The v1.1.0 download is ad-hoc signed and not notarized by Apple. macOS may block first launch. Consult Apple's app-opening guidance before choosing to open it.",
     "The website is a product preview; its interactive controls do not configure the installed macOS app."
   ],
-  "geo_source_labels": ["Official website", "Source and documentation", "Release v1.0.2", "Download MoreClock", "SHA-256 checksums", "Report an issue", "Apple's app-opening guidance"]
+  "geo_source_labels": ["Official website", "Source and documentation", "Release v1.1.0", "Download MoreClock", "SHA-256 checksums", "Report an issue", "Apple's app-opening guidance"]
 }
