@@ -11,7 +11,6 @@ Instalación y uso|Leer las notas de la versión ↗|Ajustes generales de MoreCl
 ¿Por qué puede mostrar macOS un aviso?|Esta versión tiene una firma ad hoc y no está certificada por Apple.|Leer la guía de Apple para abrir apps
 ¿Cómo abro los ajustes?|Elige Ajustes en el menú de un reloj o vuelve a abrir MoreClock desde Finder o Spotlight.
 ¿Puedo cambiar el orden de los relojes?|Mantén pulsada la tecla Comando mientras arrastras. Arrastra un reloj fuera de la barra de menús para ocultarlo.
-¿Es compatible MoreClock con Atajos?|Sí. Puedes añadir, eliminar, mostrar u ocultar relojes, cambiar sus zonas horarias y consultar la hora.
 Leer la documentación|Añade otra zona horaria|Producto|Proyecto|Informar de un problema
 Versión|DMG universal|Pausar la animación|Reproducir la animación
 Apóyame

@@ -11,7 +11,6 @@ Com quais Macs o MoreClock é compatível?|Requer o macOS 26 ou posterior e func
 Por que o macOS pode exibir um aviso?|Esta versão tem assinatura ad hoc e não foi notarizada pela Apple.|Leia as orientações da Apple para abrir apps
 Como abro os ajustes?|Escolha Ajustes no menu de um relógio ou reabra o MoreClock no Finder ou no Spotlight.
 Posso reorganizar os relógios?|Mantenha a tecla Command pressionada ao arrastar. Arraste um relógio para fora da barra de menus para ocultá-lo.
-O MoreClock funciona com o app Atalhos?|Sim. Você pode adicionar, remover, exibir ou ocultar relógios, mudar fusos e consultar a hora.
 Leia a documentação|Adicione mais um fuso horário|Produto|Projeto|Relate um problema
 Versão|DMG universal|Pausar animação|Reproduzir animação
 Apoie-me

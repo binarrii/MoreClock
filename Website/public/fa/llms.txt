@@ -20,12 +20,11 @@
 
 ## اطلاعات MoreClock
 
-- نسخه 1.1.0 (10)
+- نسخه 1.1.1 (11)
 - MoreClock به macOS 26 یا جدیدتر نیاز دارد و روی مک‌های دارای تراشهٔ اپل و پردازندهٔ اینتل اجرا می‌شود.
 - مکان یا منطقهٔ زمانی را جست‌وجو کنید و به ساعت نام بدهید. MoreClock برای هر ساعت یک مورد جداگانه در نوار منو اضافه می‌کند.
 - روز هفته، تاریخ یا هر دو را نمایش دهید. نمایش ثانیه و متن پررنگ برای هر ساعت اختیاری است.
 - MoreClock از زبان مک پیروی می‌کند و به ۱۳ زبان در دسترس است. عربی و فارسی با چیدمان راست‌به‌چپ نمایش داده می‌شوند.
-- بله. می‌توانید ساعت‌ها را اضافه، حذف، نمایش یا پنهان کنید، منطقهٔ زمانی را تغییر دهید و زمان را بخوانید.
 - «تنظیمات» را از منوی ساعت انتخاب کنید یا MoreClock را دوباره از Finder یا Spotlight باز کنید.
 - هنگام کشیدن ساعت کلید Command را نگه دارید. برای پنهان کردن ساعت، آن را از نوار منو بیرون بکشید.
 - این نسخه با امضای ad hoc منتشر شده و تأییدیهٔ رسمی اپل را ندارد.
@@ -34,8 +33,8 @@
 
 - [اطلاعات MoreClock](https://moreclock.skyviiew.com/fa/)
 - [خواندن راهنما](https://github.com/binarrii/MoreClock/blob/main/README.md)
-- [خواندن یادداشت‌های انتشار ↗](https://github.com/binarrii/MoreClock/releases/tag/v1.1.0)
-- [دانلود MoreClock](https://github.com/binarrii/MoreClock/releases/download/v1.1.0/MoreClock-1.1.0-universal.dmg)
-- [SHA-256](https://github.com/binarrii/MoreClock/releases/download/v1.1.0/SHA256SUMS.txt)
+- [خواندن یادداشت‌های انتشار ↗](https://github.com/binarrii/MoreClock/releases/tag/v1.1.1)
+- [دانلود MoreClock](https://github.com/binarrii/MoreClock/releases/download/v1.1.1/MoreClock-1.1.1-universal.dmg)
+- [SHA-256](https://github.com/binarrii/MoreClock/releases/download/v1.1.1/SHA256SUMS.txt)
 - [گزارش مشکل](https://github.com/binarrii/MoreClock/issues)
 - [خواندن راهنمای اپل برای باز کردن برنامه‌ها](https://support.apple.com/en-us/102445)

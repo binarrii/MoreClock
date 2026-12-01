@@ -2,7 +2,7 @@ World clocks for your Mac
 Keep the time in the places that matter, right in your menu bar. Give each clock its own city, flag and date.
 Download MoreClock
 See the clocks
-Version 1.1.0 · macOS 26+ · Apple silicon & Intel
+Version 1.1.1 · macOS 26+ · Apple silicon & Intel
 
 Choose a city for each clock
 Search for a place or a time zone, then give it a name. MoreClock adds a separate item to your menu bar for every clock.
@@ -23,9 +23,7 @@ Where do I find Settings?
 Click a clock in the menu bar and choose Settings. You can also open MoreClock again from Finder or Spotlight, including when all clocks are hidden.
 Can I arrange the clocks?
 Hold Command and drag a clock to reorder it. Drag it out of the menu bar to hide it; you can show it again in Settings.
-Can I automate a clock?
-Yes. Shortcuts can add, remove, show and hide clocks, change their time zones and read the time.
 
 Add your next time zone
-Version 1.1.0 · Universal DMG · 3.6 MB
+Version 1.1.1 · Universal DMG · 3.5 MB
 Download MoreClock

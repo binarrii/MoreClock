@@ -11,9 +11,9 @@ const origin = 'https://moreclock.skyviiew.com';
 const repo = 'https://github.com/binarrii/MoreClock';
 const kofiHandle = 'angelasimmons';
 const kofiUrl = `https://ko-fi.com/${kofiHandle}`;
-const version = '1.1.0';
-const build = 10;
-const dmgBytes = 3649929;
+const version = '1.1.1';
+const build = 11;
+const dmgBytes = 3546331;
 const dmgSize = `${(dmgBytes / 1_000_000).toFixed(1)} MB`;
 const release = `${repo}/releases/tag/v${version}`;
 const releaseAssets = `${repo}/releases/download/v${version}`;
@@ -66,10 +66,10 @@ const catalogs = locales.map(locale => {
     geo_facts: [
       `${messages.version_label} ${version} (${build})`, messages.faq_compat_answer,
       messages.clocks_lead, messages.date_lead, messages.language_lead,
-      messages.faq_shortcuts_answer, messages.faq_settings_answer,
+      messages.faq_settings_answer,
       messages.faq_arrange_answer, messages.faq_warning_answer,
     ],
-    features: [messages.clocks_lead, messages.date_lead, messages.language_lead, messages.faq_shortcuts_answer],
+    features: [messages.clocks_lead, messages.date_lead, messages.language_lead],
     geo_source_labels: [messages.facts_label, messages.documentation, messages.release_notes,
       messages.download, 'SHA-256', messages.issue, messages.apple_guidance],
   };
@@ -84,7 +84,7 @@ function seoHead(m) {
   const url = origin + m.path;
   const image = existing.has(m.id) ? `${url}share.jpg` : appIcon;
   const sourceLinks = links(m);
-  const faq = ['compat', 'warning', 'settings', 'arrange', 'shortcuts'].map(key => ({
+  const faq = ['compat', 'warning', 'settings', 'arrange'].map(key => ({
     '@type': 'Question', name: m[`faq_${key}_question`],
     acceptedAnswer: { '@type': 'Answer', text: key === 'warning'
       ? `${m.faq_warning_answer} ${m.apple_guidance}${m.sentence_end ?? (m.id === 'zh-CN' ? '。' : '.')}`

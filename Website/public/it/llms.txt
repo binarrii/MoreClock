@@ -20,12 +20,11 @@
 
 ## Informazioni su MoreClock
 
-- Versione 1.1.0 (10)
+- Versione 1.1.1 (11)
 - MoreClock richiede macOS 26 o successivo e funziona sui Mac con chip Apple o Intel.
 - Cerca un luogo o un fuso orario e assegna un nome all’orologio. MoreClock crea una voce distinta nella barra dei menu per ogni orologio.
 - Mostra il giorno, la data o entrambi. Secondi e grassetto sono facoltativi per ogni orologio.
 - MoreClock segue la lingua del Mac ed è disponibile in 13 lingue. Arabo e persiano sono visualizzati da destra a sinistra.
-- Sì. Puoi aggiungere, rimuovere, mostrare o nascondere orologi, cambiare il fuso orario e leggere l’ora.
 - Scegli Impostazioni dal menu di un orologio o riapri MoreClock dal Finder o da Spotlight.
 - Tieni premuto Comando mentre trascini un orologio. Trascinalo fuori dalla barra dei menu per nasconderlo.
 - Questa versione ha una firma ad hoc e non è autenticata da Apple.
@@ -34,8 +33,8 @@
 
 - [Informazioni su MoreClock](https://moreclock.skyviiew.com/it/)
 - [Leggi la documentazione](https://github.com/binarrii/MoreClock/blob/main/README.md)
-- [Leggi le note di rilascio ↗](https://github.com/binarrii/MoreClock/releases/tag/v1.1.0)
-- [Scarica MoreClock](https://github.com/binarrii/MoreClock/releases/download/v1.1.0/MoreClock-1.1.0-universal.dmg)
-- [SHA-256](https://github.com/binarrii/MoreClock/releases/download/v1.1.0/SHA256SUMS.txt)
+- [Leggi le note di rilascio ↗](https://github.com/binarrii/MoreClock/releases/tag/v1.1.1)
+- [Scarica MoreClock](https://github.com/binarrii/MoreClock/releases/download/v1.1.1/MoreClock-1.1.1-universal.dmg)
+- [SHA-256](https://github.com/binarrii/MoreClock/releases/download/v1.1.1/SHA256SUMS.txt)
 - [Segnala un problema](https://github.com/binarrii/MoreClock/issues)
 - [Leggi la guida Apple per aprire le app](https://support.apple.com/it-it/102445)

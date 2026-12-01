@@ -11,7 +11,6 @@ Quels Mac sont compatibles ?|MoreClock fonctionne à partir de macOS 26 sur les 
 Pourquoi macOS peut-il afficher un avertissement ?|Cette version porte une signature ad hoc et n’a pas été notarisée par Apple.|Lire les consignes d’Apple pour ouvrir une app
 Comment ouvrir les réglages ?|Choisissez Réglages dans le menu d’une horloge, ou rouvrez MoreClock depuis le Finder ou Spotlight.
 Puis-je réorganiser les horloges ?|Maintenez Commande pendant le glissement pour changer l’ordre. Faites glisser une horloge hors de la barre des menus pour la masquer.
-MoreClock prend-il en charge Raccourcis ?|Oui. Vous pouvez ajouter, retirer, afficher ou masquer une horloge, modifier son fuseau horaire et obtenir l’heure.
 Lire la documentation|Ajouter un autre fuseau horaire|Produit|Projet|Signaler un problème
 Version|DMG universel|Mettre l’animation en pause|Relancer l’animation
 Me soutenir

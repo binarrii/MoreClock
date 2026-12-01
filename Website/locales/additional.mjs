@@ -13,7 +13,6 @@ const fields = [
   'faq_warning_question faq_warning_answer apple_guidance',
   'faq_settings_question faq_settings_answer',
   'faq_arrange_question faq_arrange_answer',
-  'faq_shortcuts_question faq_shortcuts_answer',
   'documentation close_title product project issue',
   'version_label universal_label animation_pause animation_play',
   'support_me',

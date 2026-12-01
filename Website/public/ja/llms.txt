@@ -20,12 +20,11 @@
 
 ## MoreClockの製品情報
 
-- バージョン 1.1.0 (10)
+- バージョン 1.1.1 (11)
 - macOS 26以降を搭載したAppleシリコンまたはIntelプロセッサのMacに対応しています。
 - 場所や時間帯を検索し、時計に名前を付けます。時計ごとにメニューバーに個別の項目が追加されます。
 - 曜日、日付、または両方を表示できます。秒と太字も時計ごとに切り替えられます。
 - MoreClockはMacの言語設定に従い、13言語に対応します。アラビア語とペルシア語は右から左に表示されます。
-- はい。時計の追加、削除、表示、非表示のほか、時間帯の変更や時刻の取得ができます。
 - 時計のメニューから「設定」を選択するか、FinderやSpotlightでMoreClockを開き直します。
 - Commandキーを押しながらドラッグします。非表示にするには、時計をメニューバーの外にドラッグします。
 - このリリースはアドホック署名を使用しており、Appleの公証を受けていません。
@@ -34,8 +33,8 @@
 
 - [MoreClockの製品情報](https://moreclock.skyviiew.com/ja/)
 - [ドキュメントを読む](https://github.com/binarrii/MoreClock/blob/main/README.md)
-- [リリースノートを読む ↗](https://github.com/binarrii/MoreClock/releases/tag/v1.1.0)
-- [MoreClockをダウンロード](https://github.com/binarrii/MoreClock/releases/download/v1.1.0/MoreClock-1.1.0-universal.dmg)
-- [SHA-256](https://github.com/binarrii/MoreClock/releases/download/v1.1.0/SHA256SUMS.txt)
+- [リリースノートを読む ↗](https://github.com/binarrii/MoreClock/releases/tag/v1.1.1)
+- [MoreClockをダウンロード](https://github.com/binarrii/MoreClock/releases/download/v1.1.1/MoreClock-1.1.1-universal.dmg)
+- [SHA-256](https://github.com/binarrii/MoreClock/releases/download/v1.1.1/SHA256SUMS.txt)
 - [問題を報告](https://github.com/binarrii/MoreClock/issues)
 - [Appleのアプリ起動ガイドを読む](https://support.apple.com/ja-jp/102445)

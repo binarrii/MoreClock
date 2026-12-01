@@ -11,7 +11,6 @@ Welche Macs werden unterstützt?|MoreClock läuft ab macOS 26 auf Macs mit Apple
 Warum zeigt macOS möglicherweise eine Warnung?|Diese Version ist ad hoc signiert und nicht von Apple notarisiert.|Apples Anleitung zum Öffnen von Apps lesen
 Wie öffne ich die Einstellungen?|Wähle „Einstellungen“ im Menü einer Uhr oder öffne MoreClock erneut im Finder oder in Spotlight.
 Kann ich die Uhren neu anordnen?|Halte beim Ziehen die Befehlstaste gedrückt. Ziehe eine Uhr aus der Menüleiste, um sie auszublenden.
-Unterstützt MoreClock Kurzbefehle?|Ja. Du kannst Uhren hinzufügen, entfernen, ein- oder ausblenden, Zeitzonen ändern und Zeiten abrufen.
 Dokumentation lesen|Eine weitere Zeitzone hinzufügen|Produkt|Projekt|Problem melden
 Version|Universelles DMG|Animation anhalten|Animation abspielen
 Unterstützen
