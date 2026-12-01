@@ -25,34 +25,64 @@ final class LocationSearchService: NSObject, @MainActor MKLocalSearchCompleterDe
     /// True when `results` belong to the current query, so Return can safely pick the first one.
     var placeResultsAreCurrent: Bool { !isSearching && resultsQuery == trimmedQuery }
 
-    @ObservationIgnored private let index = TimeZoneSearchIndex()
-    @ObservationIgnored private let completer = MKLocalSearchCompleter()
+    @ObservationIgnored private var index: TimeZoneSearchIndex?
+    @ObservationIgnored private var completer: MKLocalSearchCompleter?
     @ObservationIgnored private var debounceTask: Task<Void, Never>?
 
     override init() {
         super.init()
-        completer.delegate = self
-        completer.resultTypes = .address
-        completer.addressFilter = MKAddressFilter(including: [.locality, .administrativeArea, .country])
+    }
+
+    func cancel() {
+        debounceTask?.cancel()
+        debounceTask = nil
+        completer?.cancel()
+        completer?.delegate = nil
+        completer = nil
+        index = nil
+        localMatches = []
+        results = []
+        resultsQuery = ""
+        isSearching = false
+    }
+
+    private func ensureIndex() -> TimeZoneSearchIndex {
+        if let index { return index }
+        let created = TimeZoneSearchIndex()
+        index = created
+        return created
+    }
+
+    private func ensureCompleter() -> MKLocalSearchCompleter {
+        if let completer { return completer }
+        let created = MKLocalSearchCompleter()
+        created.delegate = self
+        created.resultTypes = .address
+        created.addressFilter = MKAddressFilter(including: [.locality, .administrativeArea, .country])
+        completer = created
+        return created
     }
 
     private func queryChanged() {
         let fragment = trimmedQuery
-        localMatches = index.matches(for: fragment)
         debounceTask?.cancel()
 
         guard !fragment.isEmpty else {
-            completer.cancel()
-            completer.queryFragment = ""
+            completer?.cancel()
+            completer?.queryFragment = ""
+            localMatches = []
             results = []
             resultsQuery = ""
             error = nil
             isSearching = false
             return
         }
+
+        localMatches = ensureIndex().matches(for: fragment)
+
         // MapKit sends no callback when the fragment is unchanged (a trailing space, or a
         // character typed and deleted within the debounce), so don't wait for one.
-        if fragment == completer.queryFragment {
+        if let completer, fragment == completer.queryFragment {
             isSearching = completer.isSearching
             return
         }
@@ -60,7 +90,12 @@ final class LocationSearchService: NSObject, @MainActor MKLocalSearchCompleterDe
         debounceTask = Task { [weak self] in
             try? await Task.sleep(for: .milliseconds(200))
             guard !Task.isCancelled, let self else { return }
-            self.completer.queryFragment = fragment
+            let completer = self.ensureCompleter()
+            if completer.queryFragment != fragment {
+                completer.queryFragment = fragment
+            } else {
+                self.isSearching = completer.isSearching
+            }
         }
     }
 

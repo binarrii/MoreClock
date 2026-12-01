@@ -38,8 +38,8 @@ targets:
       path: MoreClock/Info.plist
       properties:
         CFBundleDisplayName: MoreClock
-        CFBundleShortVersionString: "1.0.1"
-        CFBundleVersion: "8"
+        CFBundleShortVersionString: "1.0.2"
+        CFBundleVersion: "9"
         MoreClockGitCommit: "$(MORECLOCK_GIT_COMMIT)"
         MoreClockBuildDate: "$(MORECLOCK_BUILD_DATE)"
         LSUIElement: true

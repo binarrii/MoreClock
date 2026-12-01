@@ -1,12 +1,15 @@
 import AppIntents
 import AppKit
+import Darwin
 import MoreClockKit
 import Observation
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    private static let shortcutSignatureKey = "lastRegisteredShortcutParameters"
+
     private var statusItems: StatusItemController?
-    private lazy var settingsWindow = SettingsWindowController()
+    private var settingsWindow: SettingsWindowController?
     private var shortcutParametersTask: Task<Void, Never>?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -35,7 +38,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func showSettings() {
-        settingsWindow.show()
+        if settingsWindow == nil || settingsWindow?.isClosing == true {
+            let controller = SettingsWindowController()
+            controller.onClose = { [weak self, weak controller] in
+                guard let self, self.settingsWindow === controller else { return }
+                self.settingsWindow = nil
+                malloc_zone_pressure_relief(nil, 0)
+            }
+            settingsWindow = controller
+        }
+        settingsWindow?.show()
     }
 
     @objc func showSettingsAction(_ sender: Any?) {
@@ -43,13 +55,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// Siri phrases that take a clock ("What time is it on <clock>…") need the system to re-read
-    /// `suggestedEntities()` whenever clocks are added, removed or renamed.
+    /// `suggestedEntities()` whenever clocks are added, removed or renamed. Persist the last
+    /// synced signature so unchanged launches avoid spinning up LinkServices/CoreNLP on startup.
     private func keepShortcutParametersCurrent(_ store: ClockStore) {
+        let version = (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String) ?? ""
+        let build = (Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String) ?? ""
+        let language = Bundle.main.preferredLocalizations.first ?? "en"
+        let header = "v=\(version)(\(build))|lang=\(language)"
         shortcutParametersTask = Task { [store] in
-            var last: [String]?
-            for await names in Observations({ store.clocks.map { "\($0.id)|\($0.displayName)" } }) {
+            var last = UserDefaults.standard.stringArray(forKey: Self.shortcutSignatureKey)
+            for await names in Observations({ [header] + store.clocks.map { "\($0.id)|\($0.displayName)" } }) {
                 guard names != last else { continue }
                 last = names
+                UserDefaults.standard.set(names, forKey: Self.shortcutSignatureKey)
                 MoreClockShortcuts.updateAppShortcutParameters()
             }
         }

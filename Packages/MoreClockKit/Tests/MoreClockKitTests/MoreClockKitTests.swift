@@ -198,6 +198,44 @@ struct FormattingTests {
         let bare = ClockConfig(timeZoneID: "UTC")
         #expect(ClockFormatter.title(for: january, config: bare, locale: gb) == "09:05")
     }
+
+    @Test func cachedAutoupdatingFormattingMatchesFreshCalls() throws {
+        ClockFormatter.clearCache()
+        let zones = try ["UTC", "Asia/Tokyo", "America/New_York", "Asia/Kolkata"].map {
+            try #require(TimeZone(identifier: $0))
+        }
+        let later = january.addingTimeInterval(3661)
+
+        for zone in zones {
+            for showSeconds in [false, true] {
+                let first = ClockFormatter.timeString(for: january, timeZone: zone, showSeconds: showSeconds)
+                let second = ClockFormatter.timeString(for: january, timeZone: zone, showSeconds: showSeconds)
+                #expect(first == second)
+
+                let explicit = ClockFormatter.timeString(for: january, timeZone: zone, showSeconds: showSeconds, locale: Locale.current)
+                #expect(first == explicit)
+
+                let laterFirst = ClockFormatter.timeString(for: later, timeZone: zone, showSeconds: showSeconds)
+                let laterExplicit = ClockFormatter.timeString(for: later, timeZone: zone, showSeconds: showSeconds, locale: Locale.current)
+                #expect(laterFirst == laterExplicit)
+            }
+
+            for display in DateDisplay.allCases {
+                let first = ClockFormatter.dateString(for: january, timeZone: zone, display: display)
+                let second = ClockFormatter.dateString(for: january, timeZone: zone, display: display)
+                #expect(first == second)
+
+                let explicit = ClockFormatter.dateString(for: january, timeZone: zone, display: display, locale: Locale.current)
+                #expect(first == explicit)
+
+                let config = ClockConfig(timeZoneID: zone.identifier, prefix: "🇯🇵", showSeconds: true, dateDisplay: display)
+                #expect(
+                    ClockFormatter.title(for: january, config: config)
+                        == ClockFormatter.title(for: january, config: config, locale: Locale.current)
+                )
+            }
+        }
+    }
 }
 
 @Suite("Model and storage")

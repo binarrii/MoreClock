@@ -9,10 +9,11 @@ struct AboutSettingsView: View {
 
     private let info = BuildInfo(infoDictionary: Bundle.main.infoDictionary ?? [:])
     private let name = (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String) ?? "MoreClock"
+    private let icon = Self.makeIcon(pointSize: 112)
 
     var body: some View {
         VStack(spacing: 12) {
-            Image(nsImage: NSApp.applicationIconImage)
+            Image(nsImage: icon)
                 .resizable()
                 .frame(width: 112, height: 112)
                 .accessibilityHidden(true)
@@ -51,5 +52,39 @@ struct AboutSettingsView: View {
             }
             .environment(\.layoutDirection, .leftToRight)
         }
+    }
+
+    /// Downsamples the multi-resolution application icon so SwiftUI does not cache a 1024×1024 bitmap.
+    private static func makeIcon(pointSize: CGFloat) -> NSImage {
+        let scale = NSScreen.main?.backingScaleFactor ?? 2.0
+        let pixels = Int((pointSize * scale).rounded())
+        guard let rep = NSBitmapImageRep(
+            bitmapDataPlanes: nil,
+            pixelsWide: pixels,
+            pixelsHigh: pixels,
+            bitsPerSample: 8,
+            samplesPerPixel: 4,
+            hasAlpha: true,
+            isPlanar: false,
+            colorSpaceName: .deviceRGB,
+            bytesPerRow: 0,
+            bitsPerPixel: 0
+        ) else {
+            return NSApp.applicationIconImage
+        }
+        rep.size = NSSize(width: pointSize, height: pointSize)
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+        NSGraphicsContext.current?.imageInterpolation = .high
+        NSApp.applicationIconImage.draw(
+            in: NSRect(x: 0, y: 0, width: pointSize, height: pointSize),
+            from: .zero,
+            operation: .copy,
+            fraction: 1.0
+        )
+        NSGraphicsContext.restoreGraphicsState()
+        let image = NSImage(size: rep.size)
+        image.addRepresentation(rep)
+        return image
     }
 }

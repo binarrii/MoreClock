@@ -9,10 +9,21 @@ import Observation
 /// user ⌘-dragged it. Items are removed only when their clock is deleted.
 @MainActor
 final class StatusItemController: NSObject, NSMenuDelegate {
+    private struct RenderedClockState: Equatable {
+        let minuteBucket: Int
+        let title: String
+        let prefix: String
+        let isBold: Bool
+        let timeZoneID: String?
+        let showSeconds: Bool
+        let dateDisplay: DateDisplay
+    }
+
     private let store: ClockStore
     private let openSettings: () -> Void
     private var items: [UUID: NSStatusItem] = [:]
     private var visibilityObservations: [UUID: NSKeyValueObservation] = [:]
+    private var renderedStates: [UUID: RenderedClockState] = [:]
     /// Set while this code changes `isVisible`, so the KVO handler only reacts to the user.
     private var isApplyingVisibility = false
     private var ticker: ClockTicker?
@@ -27,7 +38,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         self.openSettings = openSettings
         super.init()
 
-        ticker = ClockTicker { [weak self] in self?.refreshTitles() }
+        ticker = ClockTicker { [weak self] forced in self?.refreshTitles(forced: forced) }
         sync(store.clocks)
         observationTask = Task { [weak self, store] in
             for await clocks in Observations({ store.clocks }) {
@@ -45,6 +56,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
             visibilityObservations[id] = nil // stop observing first; removal must not count as a user action
             NSStatusBar.system.removeStatusItem(item) // also clears its saved position, which is right for a deleted clock
             items[id] = nil
+            renderedStates[id] = nil
         }
 
         // New items appear to the left of existing ones. Creating them in reverse puts the
@@ -62,7 +74,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         isApplyingVisibility = false
 
         ticker?.granularity = clocks.contains { $0.isEnabled && $0.showSeconds } ? .second : .minute
-        refreshTitles()
+        refreshTitles(forced: true)
     }
 
     private func makeItem(for clock: ClockConfig) -> NSStatusItem {
@@ -90,19 +102,50 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         return item
     }
 
-    private func refreshTitles() {
-        let now = Date()
-        for clock in store.clocks where clock.isEnabled {
-            guard let button = items[clock.id]?.button else { continue }
-            let font = clock.isBold ? boldFont : regularFont
-            if button.font != font { button.font = font }
-            let title = ClockFormatter.title(for: now, config: clock)
-            let styledTitle = MenuBarTitleStyle.title(title, prefix: clock.prefix, font: font)
-            if !button.attributedTitle.isEqual(to: styledTitle) {
-                button.attributedTitle = styledTitle // Skip redraws that change nothing.
+    private func refreshTitles(forced: Bool = false) {
+        if forced {
+            renderedStates.removeAll(keepingCapacity: true)
+        }
+        autoreleasepool {
+            let now = Date()
+            let minuteBucket = Int(floor(now.timeIntervalSinceReferenceDate / 60))
+            for clock in store.clocks where clock.isEnabled {
+                guard let button = items[clock.id]?.button else { continue }
+                let previous = renderedStates[clock.id]
+                if !forced,
+                   !clock.showSeconds,
+                   let previous,
+                   previous.minuteBucket == minuteBucket,
+                   previous.prefix == clock.prefix,
+                   previous.isBold == clock.isBold,
+                   previous.timeZoneID == clock.timeZoneID,
+                   previous.dateDisplay == clock.dateDisplay {
+                    continue
+                }
+
+                let font = clock.isBold ? boldFont : regularFont
+                if button.font != font { button.font = font }
+                let title = ClockFormatter.title(for: now, config: clock)
+                if forced || previous?.title != title || previous?.prefix != clock.prefix || previous?.isBold != clock.isBold {
+                    let styledTitle = MenuBarTitleStyle.title(title, prefix: clock.prefix, font: font)
+                    if !button.attributedTitle.isEqual(to: styledTitle) {
+                        button.attributedTitle = styledTitle // Skip redraws that change nothing.
+                    }
+                }
+                if forced || previous?.minuteBucket != minuteBucket || previous?.timeZoneID != clock.timeZoneID {
+                    let tip = clock.timeZone.displayLabel(at: now)
+                    if button.toolTip != tip { button.toolTip = tip }
+                }
+                renderedStates[clock.id] = RenderedClockState(
+                    minuteBucket: minuteBucket,
+                    title: title,
+                    prefix: clock.prefix,
+                    isBold: clock.isBold,
+                    timeZoneID: clock.timeZoneID,
+                    showSeconds: clock.showSeconds,
+                    dateDisplay: clock.dateDisplay
+                )
             }
-            let tip = clock.timeZone.displayLabel(at: now)
-            if button.toolTip != tip { button.toolTip = tip }
         }
     }
 

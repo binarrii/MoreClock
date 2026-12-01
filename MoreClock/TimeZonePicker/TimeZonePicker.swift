@@ -64,7 +64,10 @@ struct TimeZonePicker: View {
         }
         .frame(width: 380, height: 440)
         .onAppear { isSearchFocused = true }
-        .onDisappear { cancelLookup() } // a late place lookup must not apply after the picker closes
+        .onDisappear {
+            cancelLookup() // a late place lookup must not apply after the picker closes
+            search.cancel()
+        }
         .alert(
             "Couldn’t Use That Place",
             isPresented: Binding(get: { pickError != nil }, set: { if !$0 { pickError = nil } })
