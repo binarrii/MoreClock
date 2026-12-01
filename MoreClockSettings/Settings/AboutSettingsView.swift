@@ -7,9 +7,16 @@ struct AboutSettingsView: View {
     private static let website = URL(string: "https://moreclock.skyviiew.com/")!
     private static let repository = URL(string: "https://github.com/binarrii/MoreClock")!
 
-    private let info = BuildInfo(infoDictionary: Bundle.main.infoDictionary ?? [:])
-    private let name = (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String) ?? "MoreClock"
-    private let icon = Self.makeIcon(pointSize: 112)
+    private let info: BuildInfo
+    private let name: String
+    private let icon: NSImage
+
+    init(session: SettingsSession) {
+        self.info = session.hostBuildInfo
+        self.name = session.hostAppName
+        let source = NSWorkspace.shared.icon(forFile: session.hostAppBundlePath)
+        self.icon = Self.makeIcon(pointSize: 112, source: source)
+    }
 
     var body: some View {
         VStack(spacing: 12) {
@@ -55,7 +62,7 @@ struct AboutSettingsView: View {
     }
 
     /// Downsamples the multi-resolution application icon so SwiftUI does not cache a 1024×1024 bitmap.
-    private static func makeIcon(pointSize: CGFloat) -> NSImage {
+    private static func makeIcon(pointSize: CGFloat, source: NSImage) -> NSImage {
         let scale = NSScreen.main?.backingScaleFactor ?? 2.0
         let pixels = Int((pointSize * scale).rounded())
         guard let rep = NSBitmapImageRep(
@@ -70,13 +77,13 @@ struct AboutSettingsView: View {
             bytesPerRow: 0,
             bitsPerPixel: 0
         ) else {
-            return NSApp.applicationIconImage
+            return source
         }
         rep.size = NSSize(width: pointSize, height: pointSize)
         NSGraphicsContext.saveGraphicsState()
         NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
         NSGraphicsContext.current?.imageInterpolation = .high
-        NSApp.applicationIconImage.draw(
+        source.draw(
             in: NSRect(x: 0, y: 0, width: pointSize, height: pointSize),
             from: .zero,
             operation: .copy,

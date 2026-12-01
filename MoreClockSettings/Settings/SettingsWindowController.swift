@@ -1,22 +1,22 @@
 import AppKit
 import SwiftUI
 
-/// The app owns its Settings window, so it opens reliably from a menu bar item.
+/// The helper app owns the Settings window and exits when it closes so SwiftUI view graphs,
+/// `TimelineView` timers, and backing stores are reclaimed completely by the OS.
 /// Native toolbar tabs: General, Clocks, then About. Each tab sizes the window to its own
 /// content, and the window title follows the selected tab, as in System Settings.
-///
-/// The controller is created on demand and torn down on close so closed Settings tabs do not
-/// keep SwiftUI view graphs, `TimelineView` timers, or backing stores alive in the background.
 final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     var onClose: (() -> Void)?
     private(set) var isClosing = false
 
-    init() {
-        let tabs = SettingsTabViewController()
+    init(session: SettingsSession) {
+        let tabs = SettingsTabViewController(initialSelectionIndex: session.selectedTabIndex) { index in
+            session.setSelectedTab(index)
+        }
         tabs.tabStyle = .toolbar
-        tabs.addTabViewItem(Self.tab(String(localized: "General"), symbol: "gearshape") { GeneralSettingsView() })
-        tabs.addTabViewItem(Self.tab(String(localized: "Clocks"), symbol: "clock") { ClocksSettingsView() })
-        tabs.addTabViewItem(Self.tab(String(localized: "About"), symbol: "info.circle") { AboutSettingsView() })
+        tabs.addTabViewItem(Self.tab(String(localized: "General"), symbol: "gearshape") { GeneralSettingsView(session: session) })
+        tabs.addTabViewItem(Self.tab(String(localized: "Clocks"), symbol: "clock") { ClocksSettingsView(session: session) })
+        tabs.addTabViewItem(Self.tab(String(localized: "About"), symbol: "info.circle") { AboutSettingsView(session: session) })
         tabs.restoreSelection()
         tabs.view.userInterfaceLayoutDirection = AppLayout.appKit
 
@@ -117,13 +117,22 @@ private final class LazyTabViewController: NSViewController {
     }
 }
 
-/// Remembers the last selected tab between openings and launches.
+/// Remembers the last selected tab between openings and launches via the host session.
 private final class SettingsTabViewController: NSTabViewController {
-    private static let key = "settingsSelectedTab"
     // Adding tabs or loading the view selects the first tab. Capture the previous selection
     // before those callbacks, and don't let them overwrite it while the window is being built.
-    private let initialSelectionIndex = UserDefaults.standard.integer(forKey: SettingsTabViewController.key)
+    private let initialSelectionIndex: Int
+    private let onSelectTab: (Int) -> Void
     private var hasRestoredSelection = false
+
+    init(initialSelectionIndex: Int, onSelectTab: @escaping (Int) -> Void) {
+        self.initialSelectionIndex = initialSelectionIndex
+        self.onSelectTab = onSelectTab
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
     func restoreSelection() {
         if tabViewItems.indices.contains(initialSelectionIndex) {
@@ -136,7 +145,7 @@ private final class SettingsTabViewController: NSTabViewController {
         super.tabView(tabView, didSelect: tabViewItem)
         if let label = tabViewItem?.label { view.window?.title = label }
         guard hasRestoredSelection else { return }
-        UserDefaults.standard.set(selectedTabViewItemIndex, forKey: Self.key)
+        onSelectTab(selectedTabViewItemIndex)
         // Switching tabs should not select the first clock's Name text for replacement.
         DispatchQueue.main.async { [weak self] in self?.view.window?.makeFirstResponder(nil) }
     }

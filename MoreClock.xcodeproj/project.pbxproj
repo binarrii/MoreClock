@@ -7,47 +7,87 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		137BA69512DA5AD52700D257 /* LaunchAtLogin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 771F8CD8D0815BA484AAB046 /* LaunchAtLogin.swift */; };
+		064C8301970742C2D0D80A93 /* LocationSearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69A82E063AFCD4F7C0281537 /* LocationSearchService.swift */; };
+		0DDF3859A9723101AB42951B /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C7B221D94085BBFA0E8D277 /* SettingsScreen.swift */; };
 		13D69C93C228ED6BF258E524 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EA74D1DB2AC03D0ABA2212 /* main.swift */; };
 		14140BC04982B341EE076069 /* ClockIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90A9EFDB55033DC98A4123AC /* ClockIntents.swift */; };
+		187FB3D5FBD07DFCDC43F831 /* SettingsAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22B48071947E2A830E74103D /* SettingsAppDelegate.swift */; };
+		23529973865C81AEC7D02AD4 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = EE6425DD3979265A4C973E8E /* Localizable.xcstrings */; };
 		29F511FB0A1539244695AA60 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6DCD0D7382F91B48DF52438 /* AppDelegate.swift */; };
-		385E99B1495D5910F0214E80 /* TimeZonePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29493D70A89ACCABD11FD8C0 /* TimeZonePicker.swift */; };
+		2A0479399E2A8A7BCD695C7D /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72DE5637C4985A24D63CF1CB /* main.swift */; };
+		2D61BDC9F44F6CA116DF2B31 /* AppRelaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 405208D396D672FDFE6D05E7 /* AppRelaunch.swift */; };
 		3E0BA6C4E625C7AC83F3DD49 /* MenuBarTitleStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CB60345B7E83D1F3EA6F6B5 /* MenuBarTitleStyle.swift */; };
+		4932E474AB47F6BC8925D9B0 /* MoreClockSettings.app in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 170C47A04FABDC1E048F92F6 /* MoreClockSettings.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		4943D984AEAEF6550677C587 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = B754A93BA6AAFA7ABE34AE6B /* AppIcon.icon */; };
 		65AAC9377C7B38491B2CAF19 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = EE6425DD3979265A4C973E8E /* Localizable.xcstrings */; };
+		671B08D915CAD19EE3CCD9C5 /* TimeZonePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5AE09830961E60FFC208398 /* TimeZonePicker.swift */; };
 		690C28C817EF1BC32AE0AD52 /* MoreClockKit in Frameworks */ = {isa = PBXBuildFile; productRef = 86450CA3B7E42EE3F2A2D87F /* MoreClockKit */; };
+		72BA060286A1DB271896E20F /* MoreClockKit in Frameworks */ = {isa = PBXBuildFile; productRef = F45F258C869A0E85733F2BD3 /* MoreClockKit */; };
 		8351E35EC46856FFC2845D68 /* ClockTicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57285B8752A33299436947A0 /* ClockTicker.swift */; };
-		918878A2EFBB6D39DF4318A3 /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C4BD866E214451105426FFC /* SettingsWindowController.swift */; };
-		96987F6F7BCB6FE1F1EC6609 /* AboutSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18FAE427F21F05353FF3E996 /* AboutSettingsView.swift */; };
+		8AD5516C5E0936BBFC6E98DB /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9313D23750108526817CE5E6 /* SettingsWindowController.swift */; };
+		9DF377B8E75DEBF5933F4FBE /* SettingsLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B45EB9009F4D6DF6FCC61AA /* SettingsLayout.swift */; };
 		A66E476347A3750B17D347DA /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 33D07D392F41AC47AFF23077 /* AppShortcuts.xcstrings */; };
 		B031FD3E49D4E95B608A0664 /* MainMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B702DFEFFEFDAFCFCB92EA0 /* MainMenu.swift */; };
 		BCC5D1E3014AFEDAA032E43E /* StatusItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6CDA5FB585336A09FAE9C1 /* StatusItemController.swift */; };
 		BE1C2B318CA3159BB174AF39 /* LayoutDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56F5DB113DA678B557039412 /* LayoutDirection.swift */; };
-		C86D9F5785962F10BD168338 /* LocationSearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79EB23A46F1BF1C2313DBB90 /* LocationSearchService.swift */; };
-		F6813E21BEE3F7E1B0FF138B /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F41B4F1A7610D589FA876A6 /* SettingsScreen.swift */; };
-		F7BD3F4D91A4CE1BD915A6CA /* LanguageSetting.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6015CB734F45E56250DB40D /* LanguageSetting.swift */; };
+		C43CE1C1FD65435712CB5329 /* LanguageSetting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F2A853B5A4D4C10AA99F7EC /* LanguageSetting.swift */; };
+		C682BE5AE36E4E0015938F3E /* SettingsProcessController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17472BA9AE8DF6BA24B8074A /* SettingsProcessController.swift */; };
+		D6F4980890CB5CCDB5B0D00A /* SettingsSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DD3495139A877DCD11100B6 /* SettingsSession.swift */; };
+		D74307171263041D9D6F084B /* SettingsMainMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FB5F1ADF0FFA9AEFA9183F5 /* SettingsMainMenu.swift */; };
+		DE79CF81F63B8DB4793ED274 /* AboutSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90B7FCE3D54EF0DB2F7B9E3A /* AboutSettingsView.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F833C67D6B2642E8B1991D67 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 26F3F3F8FC819659851280F6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D9F4D89A5EFD49950405A477;
+			remoteInfo = MoreClockSettings;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F00D1693AE0C632795055459 /* Embed Dependencies */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Helpers;
+			dstSubfolderSpec = 1;
+			files = (
+				4932E474AB47F6BC8925D9B0 /* MoreClockSettings.app in Embed Dependencies */,
+			);
+			name = "Embed Dependencies";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0A6CDA5FB585336A09FAE9C1 /* StatusItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemController.swift; sourceTree = "<group>"; };
+		0B45EB9009F4D6DF6FCC61AA /* SettingsLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsLayout.swift; sourceTree = "<group>"; };
+		170C47A04FABDC1E048F92F6 /* MoreClockSettings.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MoreClockSettings.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		17472BA9AE8DF6BA24B8074A /* SettingsProcessController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsProcessController.swift; sourceTree = "<group>"; };
 		18877BA41A53D4382788EA9F /* MoreClockKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MoreClockKit; path = Packages/MoreClockKit; sourceTree = SOURCE_ROOT; };
-		18FAE427F21F05353FF3E996 /* AboutSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutSettingsView.swift; sourceTree = "<group>"; };
-		29493D70A89ACCABD11FD8C0 /* TimeZonePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeZonePicker.swift; sourceTree = "<group>"; };
+		1C7B221D94085BBFA0E8D277 /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreen.swift; sourceTree = "<group>"; };
+		22B48071947E2A830E74103D /* SettingsAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsAppDelegate.swift; sourceTree = "<group>"; };
+		2F2A853B5A4D4C10AA99F7EC /* LanguageSetting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSetting.swift; sourceTree = "<group>"; };
 		30EA74D1DB2AC03D0ABA2212 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		33D07D392F41AC47AFF23077 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
+		405208D396D672FDFE6D05E7 /* AppRelaunch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRelaunch.swift; sourceTree = "<group>"; };
 		56F5DB113DA678B557039412 /* LayoutDirection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayoutDirection.swift; sourceTree = "<group>"; };
 		57285B8752A33299436947A0 /* ClockTicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockTicker.swift; sourceTree = "<group>"; };
-		5C4BD866E214451105426FFC /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
-		6F41B4F1A7610D589FA876A6 /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreen.swift; sourceTree = "<group>"; };
-		771F8CD8D0815BA484AAB046 /* LaunchAtLogin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLogin.swift; sourceTree = "<group>"; };
-		79EB23A46F1BF1C2313DBB90 /* LocationSearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationSearchService.swift; sourceTree = "<group>"; };
+		69A82E063AFCD4F7C0281537 /* LocationSearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationSearchService.swift; sourceTree = "<group>"; };
+		72DE5637C4985A24D63CF1CB /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		7FB5F1ADF0FFA9AEFA9183F5 /* SettingsMainMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsMainMenu.swift; sourceTree = "<group>"; };
 		90A9EFDB55033DC98A4123AC /* ClockIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockIntents.swift; sourceTree = "<group>"; };
+		90B7FCE3D54EF0DB2F7B9E3A /* AboutSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutSettingsView.swift; sourceTree = "<group>"; };
+		9313D23750108526817CE5E6 /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
 		9B702DFEFFEFDAFCFCB92EA0 /* MainMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMenu.swift; sourceTree = "<group>"; };
 		9CB60345B7E83D1F3EA6F6B5 /* MenuBarTitleStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarTitleStyle.swift; sourceTree = "<group>"; };
+		9DD3495139A877DCD11100B6 /* SettingsSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSession.swift; sourceTree = "<group>"; };
+		B5AE09830961E60FFC208398 /* TimeZonePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeZonePicker.swift; sourceTree = "<group>"; };
 		B6DCD0D7382F91B48DF52438 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		B754A93BA6AAFA7ABE34AE6B /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		C42B2025DCBD97904B6ABAEB /* MoreClock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MoreClock.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		E6015CB734F45E56250DB40D /* LanguageSetting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSetting.swift; sourceTree = "<group>"; };
 		EE6425DD3979265A4C973E8E /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -60,6 +100,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5F6F1B208482B8282098BA38 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				72BA060286A1DB271896E20F /* MoreClockKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -67,26 +115,25 @@
 			isa = PBXGroup;
 			children = (
 				C42B2025DCBD97904B6ABAEB /* MoreClock.app */,
+				170C47A04FABDC1E048F92F6 /* MoreClockSettings.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		391D69E7BDC81268ABB60DE0 /* Settings */ = {
+		3DFE55D8F14B172F31D3A22E /* TimeZonePicker */ = {
 			isa = PBXGroup;
 			children = (
-				18FAE427F21F05353FF3E996 /* AboutSettingsView.swift */,
-				E6015CB734F45E56250DB40D /* LanguageSetting.swift */,
-				771F8CD8D0815BA484AAB046 /* LaunchAtLogin.swift */,
-				6F41B4F1A7610D589FA876A6 /* SettingsScreen.swift */,
-				5C4BD866E214451105426FFC /* SettingsWindowController.swift */,
+				69A82E063AFCD4F7C0281537 /* LocationSearchService.swift */,
+				B5AE09830961E60FFC208398 /* TimeZonePicker.swift */,
 			);
-			path = Settings;
+			path = TimeZonePicker;
 			sourceTree = "<group>";
 		};
 		50B73FF7250F7F2E9D2720CC = {
 			isa = PBXGroup;
 			children = (
 				9B607A8A75CE892DE14B3D41 /* MoreClock */,
+				7BD2E5A99F0E53FD04922776 /* MoreClockSettings */,
 				A1C429748F23F2CD44AEE693 /* Packages */,
 				2D8FD8A2ACA16185922D561E /* Products */,
 			);
@@ -102,6 +149,28 @@
 			path = MenuBar;
 			sourceTree = "<group>";
 		};
+		7BD2E5A99F0E53FD04922776 /* MoreClockSettings */ = {
+			isa = PBXGroup;
+			children = (
+				96F8425FB9683ED537B0C93B /* App */,
+				A36618C9AA1DBB2652F395DA /* Settings */,
+				3DFE55D8F14B172F31D3A22E /* TimeZonePicker */,
+			);
+			path = MoreClockSettings;
+			sourceTree = "<group>";
+		};
+		96F8425FB9683ED537B0C93B /* App */ = {
+			isa = PBXGroup;
+			children = (
+				72DE5637C4985A24D63CF1CB /* main.swift */,
+				22B48071947E2A830E74103D /* SettingsAppDelegate.swift */,
+				0B45EB9009F4D6DF6FCC61AA /* SettingsLayout.swift */,
+				7FB5F1ADF0FFA9AEFA9183F5 /* SettingsMainMenu.swift */,
+				9DD3495139A877DCD11100B6 /* SettingsSession.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
 		9B607A8A75CE892DE14B3D41 /* MoreClock */ = {
 			isa = PBXGroup;
 			children = (
@@ -109,8 +178,6 @@
 				D2BA9519A76364511A3A139B /* Intents */,
 				76CFA0903AE4CFD749DC8301 /* MenuBar */,
 				C01692C2745343B257145929 /* Resources */,
-				391D69E7BDC81268ABB60DE0 /* Settings */,
-				DD74CDE2E56A4FE791BC9C58 /* TimeZonePicker */,
 			);
 			path = MoreClock;
 			sourceTree = "<group>";
@@ -123,13 +190,26 @@
 			path = Packages;
 			sourceTree = "<group>";
 		};
+		A36618C9AA1DBB2652F395DA /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				90B7FCE3D54EF0DB2F7B9E3A /* AboutSettingsView.swift */,
+				2F2A853B5A4D4C10AA99F7EC /* LanguageSetting.swift */,
+				1C7B221D94085BBFA0E8D277 /* SettingsScreen.swift */,
+				9313D23750108526817CE5E6 /* SettingsWindowController.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
 		A99F820156CC2004FD6BC6AC /* App */ = {
 			isa = PBXGroup;
 			children = (
 				B6DCD0D7382F91B48DF52438 /* AppDelegate.swift */,
+				405208D396D672FDFE6D05E7 /* AppRelaunch.swift */,
 				56F5DB113DA678B557039412 /* LayoutDirection.swift */,
 				30EA74D1DB2AC03D0ABA2212 /* main.swift */,
 				9B702DFEFFEFDAFCFCB92EA0 /* MainMenu.swift */,
+				17472BA9AE8DF6BA24B8074A /* SettingsProcessController.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -152,15 +232,6 @@
 			path = Intents;
 			sourceTree = "<group>";
 		};
-		DD74CDE2E56A4FE791BC9C58 /* TimeZonePicker */ = {
-			isa = PBXGroup;
-			children = (
-				79EB23A46F1BF1C2313DBB90 /* LocationSearchService.swift */,
-				29493D70A89ACCABD11FD8C0 /* TimeZonePicker.swift */,
-			);
-			path = TimeZonePicker;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -171,10 +242,12 @@
 				970089AD1A692FF0130484F3 /* Sources */,
 				A2B62C2FE419B79BD4ADD227 /* Resources */,
 				42984F9B2015A20A4B33BEE8 /* Frameworks */,
+				F00D1693AE0C632795055459 /* Embed Dependencies */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				78F9A60920CE904CE80A271B /* PBXTargetDependency */,
 			);
 			name = MoreClock;
 			packageProductDependencies = (
@@ -184,6 +257,26 @@
 			productReference = C42B2025DCBD97904B6ABAEB /* MoreClock.app */;
 			productType = "com.apple.product-type.application";
 		};
+		D9F4D89A5EFD49950405A477 /* MoreClockSettings */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 36E25378B30657EFABA5002F /* Build configuration list for PBXNativeTarget "MoreClockSettings" */;
+			buildPhases = (
+				6F869D37F2CF00F02990FA7F /* Sources */,
+				C09AA7E3256270FCD7DCECB9 /* Resources */,
+				5F6F1B208482B8282098BA38 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MoreClockSettings;
+			packageProductDependencies = (
+				F45F258C869A0E85733F2BD3 /* MoreClockKit */,
+			);
+			productName = MoreClockSettings;
+			productReference = 170C47A04FABDC1E048F92F6 /* MoreClockSettings.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -191,9 +284,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					2EB69B71E18B472FCE7207F2 = {
+						ProvisioningStyle = Manual;
+					};
+					D9F4D89A5EFD49950405A477 = {
 						ProvisioningStyle = Manual;
 					};
 				};
@@ -228,6 +324,7 @@
 			projectRoot = "";
 			targets = (
 				2EB69B71E18B472FCE7207F2 /* MoreClock */,
+				D9F4D89A5EFD49950405A477 /* MoreClockSettings */,
 			);
 		};
 /* End PBXProject section */
@@ -243,34 +340,84 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C09AA7E3256270FCD7DCECB9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				23529973865C81AEC7D02AD4 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		6F869D37F2CF00F02990FA7F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DE79CF81F63B8DB4793ED274 /* AboutSettingsView.swift in Sources */,
+				C43CE1C1FD65435712CB5329 /* LanguageSetting.swift in Sources */,
+				064C8301970742C2D0D80A93 /* LocationSearchService.swift in Sources */,
+				187FB3D5FBD07DFCDC43F831 /* SettingsAppDelegate.swift in Sources */,
+				9DF377B8E75DEBF5933F4FBE /* SettingsLayout.swift in Sources */,
+				D74307171263041D9D6F084B /* SettingsMainMenu.swift in Sources */,
+				0DDF3859A9723101AB42951B /* SettingsScreen.swift in Sources */,
+				D6F4980890CB5CCDB5B0D00A /* SettingsSession.swift in Sources */,
+				8AD5516C5E0936BBFC6E98DB /* SettingsWindowController.swift in Sources */,
+				671B08D915CAD19EE3CCD9C5 /* TimeZonePicker.swift in Sources */,
+				2A0479399E2A8A7BCD695C7D /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		970089AD1A692FF0130484F3 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				96987F6F7BCB6FE1F1EC6609 /* AboutSettingsView.swift in Sources */,
 				29F511FB0A1539244695AA60 /* AppDelegate.swift in Sources */,
+				2D61BDC9F44F6CA116DF2B31 /* AppRelaunch.swift in Sources */,
 				14140BC04982B341EE076069 /* ClockIntents.swift in Sources */,
 				8351E35EC46856FFC2845D68 /* ClockTicker.swift in Sources */,
-				F7BD3F4D91A4CE1BD915A6CA /* LanguageSetting.swift in Sources */,
-				137BA69512DA5AD52700D257 /* LaunchAtLogin.swift in Sources */,
 				BE1C2B318CA3159BB174AF39 /* LayoutDirection.swift in Sources */,
-				C86D9F5785962F10BD168338 /* LocationSearchService.swift in Sources */,
 				B031FD3E49D4E95B608A0664 /* MainMenu.swift in Sources */,
 				3E0BA6C4E625C7AC83F3DD49 /* MenuBarTitleStyle.swift in Sources */,
-				F6813E21BEE3F7E1B0FF138B /* SettingsScreen.swift in Sources */,
-				918878A2EFBB6D39DF4318A3 /* SettingsWindowController.swift in Sources */,
+				C682BE5AE36E4E0015938F3E /* SettingsProcessController.swift in Sources */,
 				BCC5D1E3014AFEDAA032E43E /* StatusItemController.swift in Sources */,
-				385E99B1495D5910F0214E80 /* TimeZonePicker.swift in Sources */,
 				13D69C93C228ED6BF258E524 /* main.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		78F9A60920CE904CE80A271B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D9F4D89A5EFD49950405A477 /* MoreClockSettings */;
+			targetProxy = F833C67D6B2642E8B1991D67 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		182191D19EB1FF9F9E09006D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MoreClockSettings/MoreClockSettings.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = MoreClockSettings/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.skyviiew.MoreClock.Settings;
+				PRODUCT_NAME = MoreClockSettings;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Release;
+		};
 		4AD5F308B44327B269653262 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -308,6 +455,27 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.skyviiew.MoreClock;
 				PRODUCT_NAME = MoreClock;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Debug;
+		};
+		651A59C54613F618D2DC39B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MoreClockSettings/MoreClockSettings.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = MoreClockSettings/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.skyviiew.MoreClock.Settings;
+				PRODUCT_NAME = MoreClockSettings;
 				SDKROOT = macosx;
 				SWIFT_STRICT_CONCURRENCY = complete;
 			};
@@ -456,6 +624,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		36E25378B30657EFABA5002F /* Build configuration list for PBXNativeTarget "MoreClockSettings" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				651A59C54613F618D2DC39B4 /* Debug */,
+				182191D19EB1FF9F9E09006D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		5E3EF1E070DA845AD5D63506 /* Build configuration list for PBXProject "MoreClock" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -476,6 +653,10 @@
 
 /* Begin XCSwiftPackageProductDependency section */
 		86450CA3B7E42EE3F2A2D87F /* MoreClockKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MoreClockKit;
+		};
+		F45F258C869A0E85733F2BD3 /* MoreClockKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = MoreClockKit;
 		};

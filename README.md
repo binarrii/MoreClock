@@ -115,13 +115,16 @@ Packages/MoreClockKit/      Pure logic + tests
   ClockStore.swift          @Observable store, JSON in UserDefaults "clocks"
   ClockFormatter.swift      12/24h-aware titles, optional date part, long date line, offset differences
   TimeZoneParsing.swift     "UTC+5:30" / identifiers / abbreviations, labels, offline search
+  SettingsIPC.swift         JSON-lines pipe IPC protocol and channel
 MoreClock/
-  App/                      AppKit entry point, app delegate, hidden main menu (for ⌘C/⌘V)
+  App/                      AppKit entry point, app delegate, SettingsProcessController, hidden main menu
   MenuBar/                  ClockTicker (aligned timers) and StatusItemController (one item per clock)
-  Settings/                 Settings window (SwiftUI Form), launch at login
-  TimeZonePicker/           Picker popover and MapKit search
   Intents/                  App Intents, ClockEntity and App Shortcuts
   Resources/                String Catalogs (Localizable, AppShortcuts), AppIcon.icon
+MoreClockSettings/          On-demand Settings helper app, exits when closed
+  App/                      Helper entry point, IPC session, window lifecycle, menu
+  Settings/                 Settings window (SwiftUI Form), language and About tabs
+  TimeZonePicker/           Picker popover and MapKit search
 Design/AppIcon/             Icon layer generator (layers.swift), render + preview scripts
 ```
 

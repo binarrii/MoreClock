@@ -5,13 +5,19 @@ import SwiftUI
 
 /// Settings › General: app-wide options and help.
 struct GeneralSettingsView: View {
-    @State private var launchAtLogin = LaunchAtLogin()
+    let session: SettingsSession
 
     var body: some View {
         Form {
             Section {
-                Toggle("Launch at login", isOn: $launchAtLogin.isEnabled)
-                if launchAtLogin.needsApproval {
+                Toggle(
+                    "Launch at login",
+                    isOn: Binding(
+                        get: { session.launchAtLogin.isEnabled },
+                        set: { session.setLaunchAtLogin($0) }
+                    )
+                )
+                if session.launchAtLogin.needsApproval {
                     LabeledContent {
                         Button("Open Login Items…") { SMAppService.openSystemSettingsLoginItems() }
                     } label: {
@@ -36,25 +42,25 @@ struct GeneralSettingsView: View {
                 }
             }
 
-            LanguageSetting()
+            LanguageSetting(session: session)
         }
         .formStyle(.grouped)
         .frame(width: 500, height: 380) // Remains scrollable when translations or approval messages need more space.
-        .onAppear { launchAtLogin.refresh() }
+        .onAppear { session.refreshSystemState() }
         // The user may approve or remove the login item in System Settings, then switch back.
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            launchAtLogin.refresh()
+            session.refreshSystemState()
         }
         .alert(
             "Launch at Login",
             isPresented: Binding(
-                get: { launchAtLogin.errorMessage != nil },
-                set: { if !$0 { launchAtLogin.errorMessage = nil } }
+                get: { session.launchAtLogin.errorMessage != nil },
+                set: { if !$0 { session.clearLaunchAtLoginError() } }
             )
         ) {
             Button("OK") {}
         } message: {
-            Text(launchAtLogin.errorMessage ?? "")
+            Text(session.launchAtLogin.errorMessage ?? "")
         }
     }
 
@@ -65,28 +71,33 @@ struct GeneralSettingsView: View {
 
 /// Settings › Clocks: one collapsible section per clock, plus Add Clock.
 struct ClocksSettingsView: View {
-    private let store = ClockStore.shared
+    let session: SettingsSession
     /// Only the first clock starts expanded, so a long list stays scannable.
-    @State private var expandedClocks: Set<UUID> = Set(ClockStore.shared.clocks.prefix(1).map(\.id))
+    @State private var expandedClocks: Set<UUID>
+
+    init(session: SettingsSession) {
+        self.session = session
+        _expandedClocks = State(initialValue: Set(session.clocks.prefix(1).map(\.id)))
+    }
 
     var body: some View {
         Form {
-            ForEach(store.clocks) { clock in
+            ForEach(session.clocks) { clock in
                 ClockSection(clock: binding(for: clock), isExpanded: expansionBinding(for: clock.id)) {
                     expandedClocks.remove(clock.id)
-                    store.remove(id: clock.id)
+                    session.remove(id: clock.id)
                 }
             }
 
             Section {
                 Button("Add Clock", systemImage: "plus") {
-                    let clock = store.add()
+                    let clock = session.add()
                     expandedClocks.insert(clock.id) // a new clock opens ready to set up
                 }
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Hold ⌘ and drag a clock to move it in the menu bar. Drag it out of the menu bar to hide it.")
-                    if !store.clocks.contains(where: \.isEnabled) {
+                    if !session.clocks.contains(where: \.isEnabled) {
                         Text("No clock is shown in the menu bar. Open MoreClock again from Finder or Spotlight to get back to Settings.")
                     }
                 }
@@ -111,8 +122,8 @@ struct ClocksSettingsView: View {
     private func binding(for clock: ClockConfig) -> Binding<ClockConfig> {
         let id = clock.id
         return Binding(
-            get: { store.clock(id: id) ?? clock },
-            set: { newValue in store.update(id) { $0 = newValue } }
+            get: { session.clock(id: id) ?? clock },
+            set: { newValue in session.update(id) { $0 = newValue } }
         )
     }
 }

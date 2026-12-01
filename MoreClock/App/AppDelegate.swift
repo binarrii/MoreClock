@@ -1,6 +1,5 @@
 import AppIntents
 import AppKit
-import Darwin
 import MoreClockKit
 import Observation
 
@@ -9,12 +8,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private static let shortcutSignatureKey = "lastRegisteredShortcutParameters"
 
     private var statusItems: StatusItemController?
-    private var settingsWindow: SettingsWindowController?
+    private var settingsController: SettingsProcessController?
     private var shortcutParametersTask: Task<Void, Never>?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.mainMenu = MainMenu.make()
         let store = ClockStore.shared
+        settingsController = SettingsProcessController(store: store)
         statusItems = StatusItemController(store: store) { [weak self] in self?.showSettings() }
         keepShortcutParametersCurrent(store)
 
@@ -31,6 +31,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    func applicationWillTerminate(_ notification: Notification) {
+        settingsController?.terminateIfRunning()
+    }
+
     /// Opening the app again from Finder or Spotlight shows Settings.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         showSettings()
@@ -38,16 +42,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func showSettings() {
-        if settingsWindow == nil || settingsWindow?.isClosing == true {
-            let controller = SettingsWindowController()
-            controller.onClose = { [weak self, weak controller] in
-                guard let self, self.settingsWindow === controller else { return }
-                self.settingsWindow = nil
-                malloc_zone_pressure_relief(nil, 0)
-            }
-            settingsWindow = controller
-        }
-        settingsWindow?.show()
+        settingsController?.showSettings()
     }
 
     @objc func showSettingsAction(_ sender: Any?) {

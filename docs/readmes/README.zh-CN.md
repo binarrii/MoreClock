@@ -115,13 +115,16 @@ Packages/MoreClockKit/      纯逻辑代码与测试
   ClockStore.swift          @Observable store，以 JSON 存储在 UserDefaults 的 "clocks" 键中
   ClockFormatter.swift      支持 12/24 小时制的标题、可选的日期部分、完整日期行、偏移量差值
   TimeZoneParsing.swift     "UTC+5:30" / 标识符 / 缩写、标签、离线搜索
+  SettingsIPC.swift         基于管道的 JSON-lines 跨进程通信协议与通道
 MoreClock/
-  App/                      AppKit 入口、app delegate、隐藏的主菜单（用于 ⌘C/⌘V）
+  App/                      AppKit 入口、app delegate、SettingsProcessController、隐藏的主菜单
   MenuBar/                  ClockTicker（对齐的定时器）和 StatusItemController（每个时钟一个菜单栏项目）
-  Settings/                 设置窗口（SwiftUI Form）、登录时启动
-  TimeZonePicker/           选择器弹出窗口和 MapKit 搜索
   Intents/                  App Intents、ClockEntity 和 App Shortcuts
   Resources/                String Catalog（Localizable、AppShortcuts）、AppIcon.icon
+MoreClockSettings/          按需启动的设置子进程应用，关闭窗口即退出
+  App/                      子进程入口、IPC 会话、窗口生命周期与菜单
+  Settings/                 设置窗口（SwiftUI Form）、语言与关于标签页
+  TimeZonePicker/           选择器弹出窗口和 MapKit 搜索
 Design/AppIcon/             图标图层生成器（layers.swift）、渲染与预览脚本
 ```
 
